@@ -47,7 +47,7 @@ Second (Theorem~\ref{thm:1d-gap}), we prove a quantitative strict improvement ov
 \end{gather*}
 strictly improving $27/32 = 0.84375$ to $0.855$ and $\log 2 / \log(27/16) \approx 1.32470$ to $1.295$. The proof combines Riesz symmetric decreasing rearrangement, a quantitative H\"older-deficit stability lemma, an antiderivative Dirichlet and Poincar\'e spectral inequality on level sets, a Plancherel cross-term identity, an explicitly stated upper-bound functional, and zero-float FLINT-Arb interval certification. We further prove analytically that $c_r^{(2)}(1) > c_r^{(2)}$ and $\alpha^*(r,1) < \alpha_{\mathrm{Li}}(r)$ hold strictly for every real $r \in (1,\infty)$.
 
-Third (Theorems~\ref{thm:nongaussian} and~\ref{thm:gaussian-summand}), quantifying the one-dimensional Epanechnikov counterexample noted by Bobkov and Marsiglietti (2017), we compute its exact rational value $N_2(X+X')/(2N_2(X)) = 53361/55778 \approx 0.956668$ and construct a degree-6 rational polynomial certifying $c_2^{(2)}(1) < 0.954175$ and $\alpha^*(2,1) > 1.072587$. Finally, integrating the sharp Carlen and Loss Nash inequality along the heat flow yields the exact global Gaussian-summand R\'enyi-2 EPI $N_2(X+Y) \ge N_2(X) + \kappa_d N_2(Y)$ for every $d \ge 1$ with $\kappa_d = j_{d/2,1}^2 |B_d|^{2/d} / (4\pi (1+d/2)^{1+2/d}) \to e/4$. In $d=1$, $\kappa_1 = 8\pi/27$ yields $(1+\kappa_1)/2 > 0.965421 > 0.954175$, excluding any Gaussian summand of weight $w_Y \in (0, 0.662] \cup [0.955, 1)$ (in particular, any equal-scale pair) from attaining $c_2^{(2)}(1)$.
+Third (Theorems~\ref{thm:nongaussian} and~\ref{thm:gaussian-summand}), evaluating the one-dimensional Epanechnikov counterexample noted in Bobkov and Marsiglietti (2017), we compute its exact rational value $N_2(X+X')/(2N_2(X)) = 53361/55778 \approx 0.956668$ and construct a degree-6 rational polynomial certifying $c_2^{(2)}(1) < 0.954175$ and $\alpha^*(2,1) > 1.072587$. Finally, integrating the sharp Carlen and Loss Nash inequality along the heat flow yields the explicit sharp constant $\kappa_d = j_{d/2,1}^2 |B_d|^{2/d} / (4\pi (1+d/2)^{1+2/d}) \to e/4$ in the Gaussian-summand R\'enyi-2 EPI $N_2(X+Y) \ge N_2(X) + \kappa_d N_2(Y)$ for every $d \ge 1$. In $d=1$, $\kappa_1 = 8\pi/27$ yields $(1+\kappa_1)/2 > 0.965421 > 0.954175$, excluding any Gaussian summand of weight $w_Y \in (0, 0.662] \cup [0.955, 1)$ (in particular, any equal-scale pair) from attaining $c_2^{(2)}(1)$.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -82,7 +82,7 @@ where
 \begin{equation}\label{eq:f0}
   f_0(t; w) := \frac{\log r}{r-1} - \sum_{k=1}^n t_k \log\frac{t_k}{w_k} + r' \sum_{k=1}^n \left(1 - \frac{t_k}{r'}\right) \log\left(1 - \frac{t_k}{r'}\right).
 \end{equation}
-In the limiting case $r = \infty$ (maxima of densities, where $c_\infty = 1/e$), high-dimensional asymptotics for uniform distributions on Euclidean balls and Rogozin-type bounds have been studied by Bobkov and Chistyakov~\cite{BC2015max} and Madiman, Melbourne, and Xu~\cite{MMX2017}; further R\'enyi EPI refinements for structured classes were explored by Li, Marsiglietti, and Melbourne~\cite{LMM2019}.
+In the limiting case $r = \infty$ (maxima of densities, where $c_\infty = 1/e$), the asymptotic sharpness of $1/e$ for uniform distributions on high-dimensional Euclidean balls and related Rogozin-type bounds were previously established by Bobkov and Chistyakov~\cite{BC2015max} and Madiman, Melbourne, and Xu~\cite{MMX2017}; further R\'enyi EPI refinements for structured classes were explored by Li, Marsiglietti, and Melbourne~\cite{LMM2019}. To our knowledge, exact pointwise and uniform dimension-free sharpness for finite R\'enyi orders $r \in (1,\infty)$ has not previously been established.
 
 To restore additivity with unit coefficient, Bobkov and Marsiglietti~\cite[Theorem~1]{BM2017} introduced the power-modified R\'enyi EPI
 \begin{equation}\label{eq:pow-epi}
@@ -106,7 +106,7 @@ where the infima range over all independent random vectors with finite R\'enyi e
   \qquad
   \alpha^*(r, \infty) := \sup_{d \ge 1} \alpha^*(r, d).
 \]
-Notice that for every $d \ge 1$, testing equal-scale distributions gives $2 c_r^{(2)}(d) \ge 2^{1/\alpha^*(r,d)}$, so $\alpha^*(r, d) \ge \log 2 / \log(2 c_r^{(2)}(d))$. (We do not assume monotonicity of $d \mapsto c_r^{(n)}(d)$; rather, the existence of the limits $\lim_{d \to \infty} c_r^{(n)}(d) = c_r^{(n)}(\infty)$ and $\lim_{d \to \infty} \alpha^*(r, d) = \alpha^*(r, \infty)$ follows directly from the sandwich in Theorem~\ref{thm:sharpness} and Corollary~\ref{cor:sharpness}.)
+For every $d \ge 1$ and $\alpha \ge 1$, concavity of $u \mapsto u^{1/\alpha}$ gives $\min_{w \in (0,1)} (w^\alpha + (1-w)^\alpha)^{1/\alpha} = 2^{1/\alpha - 1}$; since $\alpha^*(r,d) > 1$ (Bobkov and Marsiglietti~\cite[Section~V]{BM2017}), this yields $c_r^{(2)}(d) \ge 2^{1/\alpha^*(r,d) - 1}$, or equivalently $\alpha^*(r, d) \ge \log 2 / \log(2 c_r^{(2)}(d))$. (We do not assume monotonicity of $d \mapsto c_r^{(n)}(d)$; rather, the existence of the limits $\lim_{d \to \infty} c_r^{(n)}(d) = c_r^{(n)}(\infty)$ and $\lim_{d \to \infty} \alpha^*(r, d) = \alpha^*(r, \infty)$ follows directly from the sandwich in Theorem~\ref{thm:sharpness} and Corollary~\ref{cor:sharpness}.)
 
 \subsection*{Main Theorems}
 
@@ -152,7 +152,7 @@ In fixed dimension $d=1$, our second theorem proves that a strict dimensional ga
 \end{enumerate}
 \end{theorem}
 
-Bobkov and Marsiglietti~\cite[Section~V]{BM2017} noted that the Epanechnikov (Beta) density $f_{\mathrm{Ep}}(x) = \frac{3}{4}(1-x^2)\one_{[-1,1]}(x)$ violates the unit-constant R\'enyi-2 EPI in $d=1$. Our third theorem evaluates this counterexample in exact rational arithmetic and constructs a degree-6 rational polynomial witness giving sharper upper bounds on $c_2^{(2)}(1)$ and lower bounds on $\alpha^*(2,1)$.
+Bobkov and Marsiglietti~\cite[Section~V]{BM2017} noted (without computing its numerical value) that the Epanechnikov (Beta) density $f_{\mathrm{Ep}}(x) = \frac{3}{4}(1-x^2)\one_{[-1,1]}(x)$ violates the unit-constant R\'enyi-2 EPI in $d=1$. Our third theorem evaluates this counterexample in exact rational arithmetic and constructs a degree-6 rational polynomial witness giving sharper upper bounds on $c_2^{(2)}(1)$ and lower bounds on $\alpha^*(2,1)$.
 
 \begin{theorem}[Exact rational bounds on $c_2^{(2)}(1)$ and $\alpha^*(2,1)$]\label{thm:nongaussian}
 \leavevmode
@@ -178,7 +178,7 @@ Bobkov and Marsiglietti~\cite[Section~V]{BM2017} noted that the Epanechnikov (Be
 \end{enumerate}
 \end{theorem}
 
-Finally, integrating the sharp Carlen and Loss Nash inequality~\cite{CL1993} along the heat flow (extending the local $\alpha=1$ test in Bobkov and Marsiglietti~\cite[Section~V]{BM2017}) yields the exact global Gaussian-summand R\'enyi-2 EPI in arbitrary dimension $d \ge 1$, together with a scale-explicit exclusion of Gaussian summands in $d=1$.
+Finally, integrating the sharp Carlen and Loss Nash inequality~\cite{CL1993} along the heat flow (a classical mechanism, used locally at $\alpha=1$ in Bobkov and Marsiglietti~\cite[Section~V]{BM2017}) yields the explicit sharp dimensional constant $\kappa_d$ in the Gaussian-summand R\'enyi-2 EPI for every $d \ge 1$, together with a scale-explicit exclusion of Gaussian summands in $d=1$.
 
 \begin{theorem}[Exact sharp Gaussian-summand R\'enyi-2 EPI in all dimensions]\label{thm:gaussian-summand}
 For every dimension $d \ge 1$, every random vector $X$ in $\R^d$ with $f_X \in L^1 \cap L^2(\R^d)$, and every independent nondegenerate Gaussian vector $Y \sim \mathcal{N}(m, \Sigma)$ in $\R^d$,
@@ -213,9 +213,9 @@ Quantity & Prior Best (2015 to 2018) & This Paper \\
 $c_2^{(2)}(\infty)$ & $\ge 27/32 = 0.84375$~\cite{RS2016} & $= 27/32 = 0.84375$ (exact, Thm.~\ref{thm:sharpness}) \\
 $c_2(\infty) = \inf_n c_2^{(n)}(\infty)$ & $\ge 2/e \approx 0.73576$~\cite{BC2015} & $= 2/e \approx 0.73576$ (exact, Cor.~\ref{cor:sharpness}) \\
 $\alpha^*(2, \infty)$ & $\le \frac{\log 2}{\log(27/16)} \approx 1.32470$~\cite{Li2018} & $= \frac{\log 2}{\log(27/16)} \approx 1.32470$ (exact, Cor.~\ref{cor:sharpness}) \\
-$c_2^{(2)}(1)$ & $\in [0.84375,\; 0.95667]$~\cite{RS2016,BM2017} & $\in [0.855,\; 0.954175)$ (Thms.~\ref{thm:1d-gap},~\ref{thm:nongaussian}) \\
-$\alpha^*(2, 1)$ & $\in [1.06827,\; 1.32470]$~\cite{BM2017,Li2018} & $\in (1.072587,\; 1.295]$ (Thms.~\ref{thm:1d-gap},~\ref{thm:nongaussian}) \\
-Gaussian-summand $\kappa_d$ & Local heat-flow test~\cite{BM2017,CL1993} & Global $\kappa_d$, $\kappa_1 = 8\pi/27$, $\kappa_d \to e/4$ (Thm.~\ref{thm:gaussian-summand}) \\
+$c_2^{(2)}(1)$ & $\in [0.84375,\; 1)$~\cite{RS2016,BM2017} & $\in [0.855,\; 0.954175)$ (Thms.~\ref{thm:1d-gap},~\ref{thm:nongaussian}) \\
+$\alpha^*(2, 1)$ & $\in (1,\; 1.32470]$~\cite{BM2017,Li2018} & $\in (1.072587,\; 1.295]$ (Thms.~\ref{thm:1d-gap},~\ref{thm:nongaussian}) \\
+Gaussian-summand $\kappa_d$ & Local $\alpha=1$ test~\cite{BM2017,CL1993} & Sharp $\kappa_d$, $\kappa_1 = 8\pi/27$, $\kappa_d \to e/4$ (Thm.~\ref{thm:gaussian-summand}) \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -364,10 +364,18 @@ where we used $r' - 1 = \frac{1}{r-1}$ and $\sum_{k=1}^n t_k^* = 1$. Substitutin
      + \sum_{k=1}^n (r' - t_k^*) \log\left(1 - \frac{t_k^*}{r'}\right) \\
   &= f_0(t^*; w).
 \end{align*}
-Applying Lemma~\ref{lem:variational} completes the proof of Theorem~\ref{thm:sharpness}. \qed
+Applying Lemma~\ref{lem:variational} yields $\limsup_{d \to \infty} N_r(S_n^{(d)})/\sum_{k=1}^n N_r(X_k^{(d)}) \le \exp(f_0(t^*; w))$, completing the proof of Theorem~\ref{thm:sharpness}.
+
+\begin{remark}[Global maximality of every interior KKT point]\label{rem:kkt}
+The Sherman and Morrison construction above uses only the first-order KKT system~\eqref{eq:kkt}, not global maximality of $t^*$. Consequently, for any interior KKT point $\hat{t} \in \Delta_{n-1}^\circ$ of $f_0(\cdot; w)$, the lower bound~\eqref{eq:rs2} and Lemma~\ref{lem:variational} give $\exp(\max_t f_0(t; w)) \le \liminf \le \limsup \le \exp(f_0(\hat{t}; w))$. Thus every interior KKT point of $f_0(\cdot; w)$ is automatically a global maximizer, even when $r > 2$ and $f_0$ is not concave.
+\end{remark}
 
 \begin{proof}[Proof of Corollary~\ref{cor:sharpness}]
-Setting $w_k = 1/n$ in Theorem~\ref{thm:sharpness}, we obtain for every $d \ge n+1$ the sandwich $c_r^{(n)} \le c_r^{(n)}(d) \le N_r(S_n^{(d)})/(n N_r(X_1^{(d)}))$, whose right-hand side converges to $c_r^{(n)}((1/n,\dots,1/n)) = c_r^{(n)}$ as $d \to \infty$ (since $f_0(t; (1/n,\dots,1/n))$ is maximized at $t_k^* = 1/n$ by Ram and Sason~\cite[Theorem~1]{RS2016}, and in any case $c_r^{(n)} \le c_r^{(n)}(w) \le \exp(f_0(1/n,\dots,1/n)) = c_r^{(n)}$). Thus $\lim_{d\to\infty} c_r^{(n)}(d) = c_r^{(n)}(\infty) = c_r^{(n)}$. Letting $n \to \infty$ gives $\lim_{n \to \infty} c_r^{(n)} = e^{-1} r^{1/(r-1)} = c_r$. Finally, for $n=2$ and equal weights $w_1 = w_2 = 1/2$, we have $\alpha_{\mathrm{Li}}(r) \ge \alpha^*(r, d) \ge \frac{\log 2}{\log(2 c_r^{(2)}(d))} \to \frac{\log 2}{\log(2 c_r^{(2)})} = \alpha_{\mathrm{Li}}(r)$ as $d \to \infty$, proving $\lim_{d\to\infty} \alpha^*(r, d) = \alpha^*(r, \infty) = \alpha_{\mathrm{Li}}(r)$.
+Setting $w = w^{\mathrm{eq}} := (1/n,\dots,1/n)$ in Theorem~\ref{thm:sharpness}, symmetry implies that $\hat{t} = w^{\mathrm{eq}}$ is an interior KKT point of $f_0(\cdot; w^{\mathrm{eq}})$. By Remark~\ref{rem:kkt}, $\max_t f_0(t; w^{\mathrm{eq}}) = f_0(w^{\mathrm{eq}}; w^{\mathrm{eq}}) = \log c_r^{(n)}$. Hence for every $d \ge n+1$, $c_r^{(n)} \le c_r^{(n)}(d) \le N_r(S_n^{(d)})/(n N_r(X_1^{(d)}))$, whose right-hand side converges to $c_r^{(n)}$ as $d \to \infty$, proving $\lim_{d\to\infty} c_r^{(n)}(d) = c_r^{(n)}(\infty) = c_r^{(n)}$.
+
+For part~2, writing $x := n r' > 1$, the function $g(x) := (x-1)\log(1 - 1/x)$ has derivative $g'(x) = \log(1 - 1/x) + 1/x < 0$ for all $x > 1$. Hence $n \mapsto c_r^{(n)}$ is strictly decreasing and $\inf_{n \ge 2} c_r^{(n)} = \lim_{n \to \infty} c_r^{(n)} = e^{-1} r^{1/(r-1)} = c_r$.
+
+For part~3, let $\rho_d := N_r(X_1^{(d)} + X_2^{(d)}) / (2 N_r(X_1^{(d)}))$ for equal-radius balls ($w_1 = w_2 = 1/2$). Testing~\eqref{eq:pow-epi} on $(X_1^{(d)}, X_2^{(d)})$ gives $(2 \rho_d)^{\alpha^*(r,d)} \ge 2$, so $\alpha_{\mathrm{Li}}(r) \ge \alpha^*(r, d) \ge \log 2 / \log(2 \rho_d) \to \log 2 / \log(2 c_r^{(2)}) = \alpha_{\mathrm{Li}}(r)$ as $d \to \infty$, proving $\lim_{d\to\infty} \alpha^*(r, d) = \alpha^*(r, \infty) = \alpha_{\mathrm{Li}}(r)$.
 \end{proof}
 
 \begin{table}[ht]
@@ -446,7 +454,7 @@ On the complement $x \in (0, \tau]$, set $\psi_p(x) := \Phi_p(x)/x = (2-p) + (p-
 
 \subsection{Level-Set Decomposition and Antiderivative Dirichlet and Poincar\'e Lemma}
 
-Let $h = h^*$ be even and non-increasing on $[0,\infty)$ with $\|h\|_1 = \|h\|_2 = 1$, and let $A = \{h \ge \tau\}$. Up to null sets, $A = [-v/2, v/2]$ for $v := |A| > 0$. Set $\delta^2 := \delta_{\mathrm{in}}^2 + \delta_{\mathrm{out}}^2 = \int_{\R}(h - \one_A)^2$. Expanding the square gives $\delta^2 = 1 - 2(1-\eta) + v$, whence the exact level-set identities
+Let $h = h^*$ be even and non-increasing on $[0,\infty)$ with $\|h\|_1 = \|h\|_2 = 1$, and let $A = \{h \ge \tau\}$. Since $\operatorname{ess\,sup} h \ge \|h\|_2^2/\|h\|_1 = 1 > \tau$, the set $A$ has positive measure $v := |A| > 0$, and up to null sets $A = [-v/2, v/2]$. Set $\delta^2 := \delta_{\mathrm{in}}^2 + \delta_{\mathrm{out}}^2 = \int_{\R}(h - \one_A)^2$. Expanding the square gives $\delta^2 = 1 - 2(1-\eta) + v$, whence the exact level-set identities
 \begin{equation}\label{eq:level-ident}
   v = 1 + \delta^2 - 2\eta,
   \qquad
@@ -479,7 +487,7 @@ Define $H(x) := \int_{-b}^x h(t)\,dt$ for $x \in [-b,b]$ and $H(x) := 0$ for $|x
 
 When $a \ge b$, the supports $[-a-b, -a+b]$ and $[a-b, a+b]$ of $H(\cdot+a)$ and $H(\cdot-a)$ intersect in at most one point, so $\|u * h\|_2^2 = 2\|H\|_2^2 \le \frac{2b^2}{\pi^2}\|h\|_2^2$.
 
-When $a < b$, the triangle inequality gives $\|u*h\|_2 \le 2\|H\|_2 \le \frac{2b}{\pi}\|h\|_2$, while Young's inequality gives $\|u*h\|_2 \le \|u\|_1 \|h\|_2 = 2a\|h\|_2$. If $b/2 \le a < b$, the overlap of the two supports is $[a-b, b-a]$, on which $x+a \in [2a-b, b] \subset [0,b]$ and $x-a \in [-b, b-2a] \subset [-b,0]$. By Cauchy and Schwarz and oddness of $H$,
+When $a < b$, the triangle inequality gives $\|u*h\|_2 \le 2\|H\|_2 \le \frac{2b}{\pi}\|h\|_2$, while Young's inequality gives $\|u*h\|_2 \le \|u\|_1 \|h\|_2 = 2a\|h\|_2$. If $b/2 \le a < b$, the overlap of the two supports is $[a-b, b-a]$, on which $x+a \in [2a-b, b] \subset [0,b]$ and $x-a \in [-b, b-2a] \subset [-b,0]$. By the AM-GM inequality $2|H(x+a)H(x-a)| \le H(x+a)^2 + H(x-a)^2$ and oddness of $H$,
 \[
   \|u * h\|_2^2 = 2\|H\|_2^2 - 2\int_{a-b}^{b-a} H(x+a) H(x-a)\,dx
   \le 2\|H\|_2^2 + 2\int_{2a-b}^b H(y)^2\,dy.
@@ -575,7 +583,7 @@ For any $t \in (0,1)$, setting $p = 2/(2-t)$ and $q = 2/(1+t)$ in the sharp Youn
 \[
   \frac{N_2(X+Y)}{N_2(X)+N_2(Y)} \ge F_{\mathrm{RS}}(t; w_1) := \frac{w_1^t (1-w_1)^{1-t}}{C_p^4 C_q^4}.
 \]
-At the maximizer $t^*(w_1) \in (0, 1)$, the KKT equation is $\frac{w_1}{1-w_1} = \frac{t^*}{1-t^*}\cdot\frac{2-t^*}{1+t^*}$. Because $t \mapsto \frac{t(2-t)}{(1-t)(1+t)}$ takes value $1$ at $t = 1/2$ and is strictly $< 1$ on $(0, 1/2)$ (as $t/(1-t) < 1$ and $t(2-t) < (1-t)(1+t) \iff 2t < 1$), any $w_1 \in (1/2, 1)$ satisfies $t^*(w_1) > 1/2$. On $(1/2, 1)$ we have $2 - t^* < 1 + t^*$, so $\frac{w_1}{1-w_1} < \frac{t^*}{1-t^*}$ and hence $t^*(w_1) > w_1$. By the envelope theorem,
+At any interior critical point $t^*(w_1) \in (0, 1)$, the KKT equation is $\phi_2(t^*) = w_1/(1-w_1)$, where $\phi_2(t) := \frac{t(2-t)}{(1-t)(1+t)}$. Direct differentiation gives $(\log \phi_2)'(t) = \frac{1}{t(1+t)} + \frac{1}{(1-t)(2-t)} > 0$ on $(0,1)$, so $\phi_2$ is strictly increasing from $0$ to $+\infty$ with $\phi_2(1/2) = 1$. Hence $t^*(w_1)$ is the unique, $C^\infty$-smooth global maximizer of $F_{\mathrm{RS}}(\cdot; w_1)$, and $w_1 \in (1/2, 1)$ implies $t^*(w_1) > 1/2$. On $(1/2, 1)$ we have $2 - t^* < 1 + t^*$, so $\frac{w_1}{1-w_1} < \frac{t^*}{1-t^*}$ and hence $t^*(w_1) > w_1$. By the envelope theorem,
 \[
   \frac{d}{dw_1} \log F_{\mathrm{RS}}\bigl(t^*(w_1); w_1\bigr) = \frac{t^*(w_1) - w_1}{w_1(1-w_1)} > 0
   \qquad \text{for all } w_1 \in (1/2, 1).
@@ -603,7 +611,7 @@ the $\log 2$ terms cancel identically and yield, for all $\epsilon \in (0, 1/200
 Because $\alpha > 1$, both subtracted terms are strictly increasing in $\epsilon \in (0,1)$, so the right-hand side is strictly decreasing in $\epsilon$; evaluating at $\epsilon_0 = 1/200$ gives $> 0.436 > 0$, proving $\Psi_\alpha(\epsilon) > 0$ for all $\epsilon \in (0, 1/200]$. On the compact intermediate tail $\epsilon \in [1/200, 1/5]$, adaptive 1D FLINT-Arb interval arithmetic certifies $\Psi_\alpha(\epsilon) > 0$ globally. This proves~\eqref{eq:thm2a-pow} for all $s \ge 2$.
 
 \paragraph{Compact regimes ($s \in [1, 3/2]$ and $s \in [1, 2]$) via zero-float FLINT-Arb certification.}
-Suppose toward a contradiction that $\|f*g\|_2^2 \ge R_{\mathrm{tgt}}(s)$ for some $s$ in the compact regime. Partition the compact $s$-range into adaptive rational strips $[s_L, s_R]$ and fix a rational exponent $t \in [1/2, 1)$ on each strip, with $p = 2/(2-t)$ and $q = 2/(1+t)$. Since both $R_{\mathrm{mult}}(\cdot; c)$ and $R_{\mathrm{pow}}(\cdot; \alpha)$ are strictly increasing in $s$, we have $R_{\mathrm{tgt}}(s) \ge R_{\mathrm{tgt}}(s_L)$ on $[s_L, s_R]$. By Young and H\"older, $\|f\|_p^2 \|\tilde{g}\|_q^2 \ge \rho(s) := R_{\mathrm{tgt}}(s)/(C_p^2 C_q^2 s^{1-t})$, where $\rho(s)$ is enclosed on $[s_L, s_R]$ via the single-occurrence expressions $(C_p^2 C_q^2 \sqrt{c}\sqrt{s^{2-2t}+s^{-2t}})^{-1}$ (multiplicative) and $(C_p^2 C_q^2 (s^{2\alpha(1-t)}+s^{-2\alpha t})^{1/(2\alpha)})^{-1}$ (power). If the interval enclosure satisfies $\rho([s_L, s_R]) > 1$, the strip is impossible. Otherwise let $\rho_{\min} \in (0,1]$ be a rigorous lower bound on $\rho([s_L, s_R])$. Then there exists $\theta \in [0,1]$ such that $\|f\|_p^2 \ge \rho_{\min}^\theta$ and $\|\tilde{g}\|_q^2 \ge \rho_{\min}^{1-\theta}$, giving $\varepsilon_1 \le \bar{\varepsilon}_1(\theta) := 1 - \rho_{\min}^{\theta p/2}$ and $\varepsilon_2 \le \bar{\varepsilon}_2(\theta) := 1 - \rho_{\min}^{(1-\theta)q/2}$. By Lemma~\ref{lem:holder-stab} with $\tau = 1/4$, there exist $(\sigma_1, \sigma_2, \rho_1, \rho_2) \in [0,1]^4$ such that
+Suppose toward a contradiction that $\|f*g\|_2^2 \ge R_{\mathrm{tgt}}(s)$ for some $s$ in the compact regime. Partition the compact $s$-range into adaptive rational strips $[s_L, s_R]$ and fix a rational exponent $t \in [1/2, 1)$ on each strip, with $p = 2/(2-t)$ and $q = 2/(1+t)$. Since both $R_{\mathrm{mult}}(\cdot; c)$ and $R_{\mathrm{pow}}(\cdot; \alpha)$ are strictly increasing in $s$, we have $R_{\mathrm{tgt}}(s) \ge R_{\mathrm{tgt}}(s_L)$ on $[s_L, s_R]$. By Young and H\"older, $\|f\|_p^2 \|\tilde{g}\|_q^2 \ge \rho(s) := R_{\mathrm{tgt}}(s)/(C_p^2 C_q^2 s^{1-t})$, where $\rho(s)$ is enclosed on $[s_L, s_R]$ via the direct interval expressions $(C_p^2 C_q^2 \sqrt{c}\sqrt{s^{2-2t}+s^{-2t}})^{-1}$ (multiplicative) and $(C_p^2 C_q^2 (s^{2\alpha(1-t)}+s^{-2\alpha t})^{1/(2\alpha)})^{-1}$ (power). If the interval enclosure satisfies $\rho([s_L, s_R]) > 1$, the strip is impossible. Otherwise let $\rho_{\min} \in (0,1]$ be a rigorous lower bound on $\rho([s_L, s_R])$. Then there exists $\theta \in [0,1]$ such that $\|f\|_p^2 \ge \rho_{\min}^\theta$ and $\|\tilde{g}\|_q^2 \ge \rho_{\min}^{1-\theta}$, giving $\varepsilon_1 \le \bar{\varepsilon}_1(\theta) := 1 - \rho_{\min}^{\theta p/2}$ and $\varepsilon_2 \le \bar{\varepsilon}_2(\theta) := 1 - \rho_{\min}^{(1-\theta)q/2}$. By Lemma~\ref{lem:holder-stab} with $\tau = 1/4$, there exist $(\sigma_1, \sigma_2, \rho_1, \rho_2) \in [0,1]^4$ such that
 \[
   \eta_i = \frac{\sigma_i \bar{\varepsilon}_i}{m_i},
   \qquad
@@ -611,7 +619,7 @@ Suppose toward a contradiction that $\|f*g\|_2^2 \ge R_{\mathrm{tgt}}(s)$ for so
   \qquad
   \delta_{i,\mathrm{in}}^2 \le \min\bigl(\delta_i^2,\; C_i \bar{\varepsilon}_i(1-\sigma_i)\bigr).
 \]
-On each five-dimensional sub-box of $[0,1]^5$, all quantities in~\eqref{eq:level-ident} and~\eqref{eq:orth-norms} are enclosed in 35-digit FLINT-Arb arithmetic, with $v_2 = \tilde{v}_2/s \in [\underline{\tilde{v}_2}/s_R, \overline{\tilde{v}_2}/s_L]$, $\|h_{2,0}\|_2 \le \sqrt{s_R}\,\overline{\|\tilde{h}_{2,0}\|_2}$, $\|\xi_2\|_2 \le \sqrt{s_R}\,\overline{\|\tilde{\xi}_2\|_2}$, every positive factor of $s$ in $\overline{T}_1, \overline{B}, \overline{T}_2$ bounded by $s_R$, and the subtracted $-s^2 v_1$ in $T_0$ (when $v_2 \ge v_1$) bounded via $s_L^2 \underline{v_1}$. Boxes violating $\underline{v_1} > 1/4$, $\underline{\tilde{v}_2} > 1/4$, $\overline{\eta_1} < 1/2$, or $\overline{\eta_2} < 1/2$ are never pruned and are forced to subdivide; boxes with $\overline{\|h_{i,0}\|_2^2} < 0$ or $\overline{\|\xi_i\|_2^2} < 0$ are infeasible and pruned; otherwise both order branches $v_1 \ge v_2$ and $v_2 \ge v_1$ (whenever their interval intersections are nonempty) are evaluated via Proposition~\ref{prop:upper-functional}, taking the maximum $\overline{\mathcal{B}}$, and a box is certified if $\overline{\mathcal{B}} < \underline{R_{\mathrm{tgt}}(s_L)}$.
+On each five-dimensional sub-box of $[0,1]^5$, all quantities in~\eqref{eq:level-ident} and~\eqref{eq:orth-norms} are enclosed in 35-digit FLINT-Arb arithmetic, with $v_2 = \tilde{v}_2/s \in [\underline{\tilde{v}_2}/s_R, \overline{\tilde{v}_2}/s_L]$, $\|h_{2,0}\|_2 \le \sqrt{s_R}\,\overline{\|\tilde{h}_{2,0}\|_2}$, $\|\xi_2\|_2 \le \sqrt{s_R}\,\overline{\|\tilde{\xi}_2\|_2}$, every positive factor of $s$ in $\overline{T}_1, \overline{B}, \overline{T}_2$ bounded by $s_R$, and the subtracted $-s^2 v_1$ in $T_0$ (when $v_2 \ge v_1$) bounded via $s_L^2 \underline{v_1}$. Boxes violating $\underline{v_1} > 1/4$, $\underline{\tilde{v}_2} > 1/4$, $\overline{\eta_1} < 1/2$, or $\overline{\eta_2} < 1/2$ are never pruned and are forced to subdivide; boxes with $\overline{\|h_{i,0}\|_2^2} < 0$ or $\overline{\|\xi_i\|_2^2} < 0$ are infeasible and pruned; otherwise both order branches $v_1 \ge v_2$ and $v_2 \ge v_1$ (whenever their interval intersections are nonempty) are evaluated via Proposition~\ref{prop:upper-functional}, taking the maximum $\overline{\mathcal{B}}$, and a box is certified if $\overline{\mathcal{B}} < \underline{R_{\mathrm{tgt}}(s_L)}$. Because forced-subdivide boxes are never discarded, termination of the branch-and-bound tree with every leaf either certified or proved infeasible guarantees exhaustive coverage of $[0,1]^5$.
 
 Our zero-float FLINT-Arb certifier (\texttt{verify/\allowbreak verify\_zero\_float.py}, AST gate $(0,0,0)$) certifies~\eqref{eq:thm2a-mult} on $s \in [1, 3/2]$ at $c = 171/200$ in $39$ strips and $42{,}311$ leaves, and~\eqref{eq:thm2a-pow} on $s \in [1, 2]$ at $\alpha = 259/200$ in $58$ strips and $50{,}981$ leaves. This contradiction proves Theorem~\ref{thm:1d-gap}(a). \qed
 
@@ -671,18 +679,20 @@ Direct evaluation at $\lambda = 1/2$ yields $H(1/2) - A(1/2) = \log(2 c_r^{(2)})
 Fix $r \in (1,\infty)$ and suppose first toward a contradiction that $c_r^{(2)}(1) = c_r^{(2)}$. By Lemma~\ref{lem:rearrangement} and scaling, there exist symmetric decreasing probability densities $(f_k, g_k)$ on $\R$ with $\|f_k\|_1 = \|g_k\|_1 = 1$, $\|f_k\|_r = 1$ (so $N_r(X_k) = 1$), and $N_r(Y_k) = \theta_k \in (0,1]$ (so $\|g_k\|_r = \theta_k^{-(r-1)/(2r)}$ and $w_1^{(k)} = 1/(1+\theta_k) \in [1/2, 1)$) such that $N_r(X_k+Y_k)/(1+\theta_k) \to c_r^{(2)}$.
 
 \emph{Step 1 (Scale localization $\theta_k \to 1$).}
-For $n=2$ and any $r \in (1,\infty)$, the Ram and Sason KKT condition~\eqref{eq:kkt} at $w = (w_1, 1-w_1)$ reads
+For $n=2$ and any $r \in (1,\infty)$, the Ram and Sason KKT condition~\eqref{eq:kkt} at $w = (w_1, 1-w_1)$ reads $\phi_r(t^*) = w_1/(1-w_1)$, where $\phi_r(t) := \frac{t(r'-t)}{(1-t)(r'-1+t)}$. Differentiating $\log\phi_r(t)$ gives
 \[
-  \frac{w_1}{1-w_1} = \frac{t^*}{1-t^*} \cdot \frac{r' - t^*}{r' - 1 + t^*}.
+  (\log\phi_r)'(t)
+  = \left(\frac{1}{t} - \frac{1}{r'-1+t}\right) + \left(\frac{1}{1-t} - \frac{1}{r'-t}\right)
+  = \frac{r'-1}{t(r'-1+t)} + \frac{r'-1}{(1-t)(r'-t)} > 0
 \]
-Because $t \mapsto \frac{t(r'-t)}{(1-t)(r'-1+t)}$ equals $1$ at $t=1/2$ and is strictly $< 1$ on $(0, 1/2)$ (as $t(r'-t) - (1-t)(r'-1+t) = (2t-1)(r'-1) < 0$), any $w_1 \in (1/2, 1)$ forces $t^*(w_1) > 1/2$. Then $(r' - 1 + t^*) - (r' - t^*) = 2t^* - 1 > 0$, so $w_1/(1-w_1) < t^*/(1-t^*)$ and hence $t^*(w_1) > w_1$. By the envelope theorem, $\frac{d}{dw_1} f_0(t^*(w_1); w_1) = (t^* - w_1)/(w_1(1-w_1)) > 0$ on $(1/2, 1)$, so $w_1 \mapsto c_r^{(2)}(w_1, 1-w_1)$ attains its unique minimum at $w_1 = 1/2$. Since $N_r(X_k+Y_k)/(1+\theta_k) \ge c_r^{(2)}(w_1^{(k)}, 1-w_1^{(k)})$, we must have $w_1^{(k)} \to 1/2$, hence $\theta_k \to 1$ and $\|g_k\|_r \to 1$.
+for all $t \in (0,1)$ (since $r' > 1$). Thus $\phi_r$ is strictly increasing from $0$ to $+\infty$ with $\phi_r(1/2) = 1$, so $t^*(w_1)$ is the unique, $C^\infty$-smooth global maximizer of $f_0(\cdot; w)$, and $w_1 \in (1/2, 1)$ forces $t^*(w_1) > 1/2$. Then $(r' - 1 + t^*) - (r' - t^*) = 2t^* - 1 > 0$, so $w_1/(1-w_1) < t^*/(1-t^*)$ and hence $t^*(w_1) > w_1$. By the envelope theorem, $\frac{d}{dw_1} f_0(t^*(w_1); w_1) = (t^* - w_1)/(w_1(1-w_1)) > 0$ on $(1/2, 1)$, so $w_1 \mapsto c_r^{(2)}(w_1, 1-w_1)$ attains its unique minimum at $w_1 = 1/2$. Since $N_r(X_k+Y_k)/(1+\theta_k) \ge c_r^{(2)}(w_1^{(k)}, 1-w_1^{(k)})$, we must have $w_1^{(k)} \to 1/2$, hence $\theta_k \to 1$ and $\|g_k\|_r \to 1$.
 
 \emph{Step 2 (Strong $L^1$ convergence to $u := \one_{[-1/2, 1/2]}$).}
 Set $p := 2r/(r+1) \in (1, r)$, so $1/p + 1/p = 1 + 1/r$ and $1/p = 1/2 + 1/(2r)$. By the sharp Young inequality and H\"older interpolation,
 \[
   \|f_k * g_k\|_r \le \frac{C_p^2}{C_r} \|f_k\|_p \|g_k\|_p \le \frac{C_p^2}{C_r} \|f_k\|_r^{1/2} \|g_k\|_r^{1/2}.
 \]
-Because $(C_p^2/C_r)^{-2r'} = 2 c_r^{(2)}$, our assumption forces $\|f_k\|_p \to 1$ and $\|\tilde{g}_k\|_p \to 1$, where $\tilde{g}_k(x) := s_k^{-1} g_k(s_k^{-1} x)$ is normalized to $\|\tilde{g}_k\|_1 = \|\tilde{g}_k\|_r = 1$ with $s_k = \theta_k^{1/2} \to 1$. Define
+Because $(C_p^2/C_r)^{-2r'} = 2 c_r^{(2)}$, our assumption forces $\|f_k\|_p \to 1$ and $\|\tilde{g}_k\|_p \to 1$, where $\tilde{g}_k(x) := s_k^{-1} g_k(s_k^{-1} x)$ is normalized to $\|\tilde{g}_k\|_1 = \|\tilde{g}_k\|_r = 1$ with $s_k = \theta_k^{-1/2} \to 1$. Define
 \[
   \Phi_{r,p}(x) := \frac{r-p}{r-1} x + \frac{p-1}{r-1} x^r - x^p \qquad (x \ge 0).
 \]
@@ -728,9 +738,14 @@ On the other hand, setting $1/p_{1,k}' := \lambda_k / r'$ and $1/p_{2,k}' := (1-
 \]
 Comparing the two bounds forces
 \[
-  1 - \frac{A(\lambda_k)}{H(\lambda_k)} < \frac{1}{\alpha_k} \longrightarrow \frac{1}{\alpha_{\mathrm{Li}}(r)} = 1 - \frac{A(1/2)}{H(1/2)}.
+  1 - \frac{A(\lambda_k)}{H(\lambda_k)} < \frac{1}{\alpha_k} \longrightarrow \frac{1}{\alpha_{\mathrm{Li}}(r)} = 1 - \frac{A(1/2)}{H(1/2)},
 \]
-By Lemma~\ref{lem:li-monotone}, $A(\lambda)/H(\lambda)$ is strictly increasing on $(0, 1/2]$ with limit $0$ at $0$, so we must have $\lambda_k \to 1/2$. Consequently $p_{1,k}, p_{2,k} \to 2r/(r+1)$, $\|g_k\|_r \to 1$, and both H\"older ratios $\|f_k\|_{p_{1,k}}/\|f_k\|_r^{\lambda_k} \to 1$ and $\|g_k\|_{p_{2,k}}/\|g_k\|_r^{1-\lambda_k} \to 1$. Since $\Phi_{r, p_{i,k}}$ converges uniformly on compacts and preserves strictly positive boundary ratios as $p_{i,k} \to 2r/(r+1) \in (1,r)$, repeating Steps~2 and~3 yields $\|f_k - u\|_1 \to 0$, $\|g_k - u\|_1 \to 0$, $\|f_k * g_k\|_r \to (2/(r+1))^{1/r}$, and the identical contradiction $\frac{1}{2}((r+1)/2)^{2/(r-1)} \le c_r^{(2)}$. Thus $\alpha^*(r, 1) < \alpha_{\mathrm{Li}}(r)$ for every $r \in (1,\infty)$.
+and dividing the two bounds by $\exp\!\bigl(-\frac{H(\lambda_k)-A(\lambda_k)}{2r'}\bigr)\|f_k\|_r^{\lambda_k}\|g_k\|_r^{1-\lambda_k}$ gives
+\[
+  1 \ge \frac{\|f_k\|_{p_{1,k}}}{\|f_k\|_r^{\lambda_k}} \cdot \frac{\|g_k\|_{p_{2,k}}}{\|g_k\|_r^{1-\lambda_k}}
+  \ge \exp\!\left(\frac{H(\lambda_k)}{2r'}\left(1 - \frac{A(\lambda_k)}{H(\lambda_k)} - \frac{1}{\alpha_k}\right)\right).
+\]
+By Lemma~\ref{lem:li-monotone}, $A(\lambda)/H(\lambda)$ is strictly increasing on $(0, 1/2]$ with limit $0$ at $0$, so we must have $\lambda_k \to 1/2$. Consequently $p_{1,k}, p_{2,k} \to 2r/(r+1) \in (1,r)$, $\|g_k\|_r \to 1$, and the right-hand side above tends to $1$, forcing both H\"older ratios (each $\le 1$) to satisfy $\|f_k\|_{p_{1,k}} \to 1$ and $\|g_k\|_{p_{2,k}}/\|g_k\|_r^{1-\lambda_k} \to 1$. Rescaling $\tilde{g}_k(x) := s_k^{-1} g_k(s_k^{-1} x)$ with $s_k := \|g_k\|_r^{r'} = (\frac{\lambda_k}{1-\lambda_k})^{1/(2\alpha_k)} \to 1$ normalizes $\|\tilde{g}_k\|_1 = \|\tilde{g}_k\|_r = 1$ while preserving the H\"older ratio $\|\tilde{g}_k\|_{p_{2,k}} = \|g_k\|_{p_{2,k}}/\|g_k\|_r^{1-\lambda_k} \to 1$. Fix a compact interval $[p_-, p_+] \subset (1,r)$ containing $2r/(r+1)$ in its interior; for all large $k$, $p_{1,k}, p_{2,k} \in [p_-, p_+]$. For every $\delta \in (0, 1/2)$, $(x, p) \mapsto \Phi_{r,p}(x)/(x + x^r)$ is jointly continuous and strictly positive on $(\R_{\ge 0} \setminus (1-\delta, 1+\delta)) \times [p_-, p_+]$ with strictly positive uniform limits $(r-p)/(r-1)$ as $x \to 0^+$ and $(p-1)/(r-1)$ as $x \to \infty$, hence attains a strictly positive uniform minimum $m_\delta > 0$ over all $p \in [p_-, p_+]$. Repeating Steps~2 and~3 with this uniform bound yields $\|f_k - u\|_1 \to 0$, $\|\tilde{g}_k - u\|_1 \to 0$, hence $\|g_k - u\|_1 \to 0$, $\|f_k * g_k\|_r \to (2/(r+1))^{1/r}$, and the identical contradiction $\frac{1}{2}((r+1)/2)^{2/(r-1)} \le c_r^{(2)}$. Thus $\alpha^*(r, 1) < \alpha_{\mathrm{Li}}(r)$ for every $r \in (1,\infty)$.
 \end{proof}
 
 \section{Proof of Theorems~\ref{thm:nongaussian} and~\ref{thm:gaussian-summand}}
@@ -790,7 +805,7 @@ Inserting this into~\eqref{eq:heat-deriv} gives $\frac{d}{dt} N_2(X + \sqrt{t} Z
 
 For sharpness, take $X$ with normalized density $\varphi_d / \|\varphi_d\|_1 \in H^1(\R^d)$. By Plancherel's theorem and monotone convergence, $\|f_t\|_2^2 = \int |\hat{\varphi}_d(\xi)|^2 e^{-t|\xi|^2}\,d\xi / \|\varphi_d\|_1^2 = \|f_X\|_2^2 - t\|\nabla f_X\|_2^2 + o(t)$ as $t \to 0^+$, so $(N_2(X + \sqrt{t} Z) - N_2(X)) / (4\pi t) \to \frac{1}{4\pi}\cdot\frac{2}{d} Q_d = \kappa_d$.
 
-For the asymptotics as $d \to \infty$, Watson's bound $j_{\nu,1} = \nu + O(\nu^{1/3})$ gives $j_{d/2,1}/(d/2) \to 1$, Stirling's formula gives $|B_d|^{2/d} = \pi / \Gamma(d/2+1)^{2/d} \sim 2\pi e / d$, and $(1+d/2)^{1+2/d} \sim d/2$, whence
+For the asymptotics as $d \to \infty$, Olver's asymptotic expansion $j_{\nu,1} = \nu + O(\nu^{1/3})$ gives $j_{d/2,1}/(d/2) \to 1$, Stirling's formula gives $|B_d|^{2/d} = \pi / \Gamma(d/2+1)^{2/d} \sim 2\pi e / d$, and $(1+d/2)^{1+2/d} \sim d/2$, whence
 \[
   \lim_{d \to \infty} \kappa_d = \lim_{d \to \infty} \frac{(d/2)^2 (2\pi e / d)}{4\pi (d/2)} = \frac{e}{4}.
 \]
