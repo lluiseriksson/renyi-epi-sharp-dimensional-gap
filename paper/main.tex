@@ -22,7 +22,6 @@
 \newtheorem{remark}[theorem]{Remark}
 
 \newcommand{\R}{\mathbb{R}}
-\newcommand{\E}{\mathbb{E}}
 \newcommand{\Prob}{\mathbb{P}}
 \newcommand{\one}{\mathbf{1}}
 \newcommand{\Vol}{\mathrm{Vol}}
@@ -37,18 +36,18 @@ and Non-Gaussian Extremality in the R\'enyi Entropy Power Inequalities}
 \maketitle
 
 \begin{abstract}
-For independent random vectors $X_1,\dots,X_n$ in $\R^d$ and R\'enyi order $r \in (1,\infty)$, the R\'enyi entropy power inequalities (EPIs) of Bobkov and Chistyakov (2015), Ram and Sason (2016), Bobkov and Marsiglietti (2017), and Li (2018) establish dimension-free lower bounds via the sharp Beckner, Brascamp, and Lieb Young inequality combined with H\"older interpolation. Three foundational questions have remained open since their introduction: whether these dimension-free constants and power exponents are exact as $d \to \infty$, whether a strict dimensional gap separates fixed dimension $d=1$ from the Young and H\"older barrier, and whether Gaussian distributions are extremal in $d=1$.
+For independent random vectors $X_1,\dots,X_n$ in $\R^d$ and R\'enyi order $r \in (1,\infty)$, the R\'enyi entropy power inequalities (EPIs) of Bobkov and Chistyakov (2015), Ram and Sason (2016), Bobkov and Marsiglietti (2017), and Li (2018) establish dimension-free lower bounds via the sharp Young inequality of Beckner, Brascamp, and Lieb combined with H\"older interpolation. Three questions concerning the sharpness of these inequalities remain central: whether the dimension-free constants and power exponents are exact as $d \to \infty$, whether fixed dimension $d=1$ exhibits a strict gap above the Young and H\"older barrier, and how far the optimal one-dimensional constants lie from Gaussian values.
 
-We resolve all three questions completely. First (Theorem~\ref{thm:sharpness}), for every $r \in (1,\infty)$, every $n \ge 2$, and every positive weight vector $w \in \Delta_{n-1}$, independent uniform distributions on centered Euclidean balls in $\R^d$ match the Ram and Sason Theorem~2 bound identically in the limit $d \to \infty$. The proof combines a H\"older small-ball bound with the exact Wishart and Gram density and an explicit Sherman and Morrison inverse Gram matrix constructed from the Ram and Sason KKT maximizer. As immediate corollaries, the Bobkov and Chistyakov constant $c_r = e^{-1} r^{1/(r-1)}$, the Ram and Sason constant $c_r^{(n)}$, and the Li power exponent $\alpha_{\mathrm{Li}}(r) = \log 2 / \log(2 c_r^{(2)})$ are all exact in the dimension-free regime, closing the factor-of-two asymptotic sharpness gap between the lower bound of Bobkov and Marsiglietti (2017) and the upper bound of Li (2018).
+We answer these questions as follows. First (Theorem~\ref{thm:sharpness}), for every $r \in (1,\infty)$, every $n \ge 2$, and every positive weight vector $w \in \Delta_{n-1}$, independent uniform distributions on centered Euclidean balls in $\R^d$ achieve the Ram and Sason Theorem~2 bound identically as $d \to \infty$. The proof pairs a H\"older small-ball bound with the exact Wishart and Gram density and an explicit Sherman and Morrison inverse Gram matrix constructed from the Ram and Sason KKT maximizer. Consequently, the Bobkov and Chistyakov constant $c_r = e^{-1} r^{1/(r-1)}$, the Ram and Sason constant $c_r^{(n)}$, and the Li power exponent $\alpha_{\mathrm{Li}}(r) = \log 2 / \log(2 c_r^{(2)})$ are all exact in the dimension-free regime, closing the factor-of-two asymptotic gap between the lower bound of Bobkov and Marsiglietti (2017) and the upper bound of Li (2018).
 
-Second (Theorem~\ref{thm:1d-gap}), we establish the first unconditional strict breakthrough past the Young and H\"older barrier in $d=1$: for collision entropy $r=2$ and all independent real random variables $X,Y$ of arbitrary scales,
+Second (Theorem~\ref{thm:1d-gap}), we prove a quantitative strict improvement over the Young and H\"older barrier in $d=1$ for collision entropy $r=2$: for all independent real random variables $X,Y$ with finite $L^2$ densities and arbitrary scales,
 \begin{gather*}
   N_2(X+Y) \ge \frac{171}{200}\bigl(N_2(X)+N_2(Y)\bigr), \\
   N_2(X+Y)^{259/200} \ge N_2(X)^{259/200} + N_2(Y)^{259/200},
 \end{gather*}
-strictly improving $27/32 = 0.84375$ to $0.855$ and $\log 2 / \log(27/16) \approx 1.32500$ to $1.295$. The proof combines Riesz symmetric decreasing rearrangement, a quantitative H\"older-deficit stability lemma, an antiderivative Dirichlet and Poincar\'e spectral inequality on level sets, a Plancherel cross-term identity, and zero-float FLINT-Arb interval certification. We further prove analytically that $c_r^{(2)}(1) > c_r^{(2)}$ and $\alpha^*(r,1) < \alpha_{\mathrm{Li}}(r)$ hold strictly for every real $r \in (1,\infty)$.
+strictly improving $27/32 = 0.84375$ to $0.855$ and $\log 2 / \log(27/16) \approx 1.32470$ to $1.295$. The proof combines Riesz symmetric decreasing rearrangement, a quantitative H\"older-deficit stability lemma, an antiderivative Dirichlet and Poincar\'e spectral inequality on level sets, a Plancherel cross-term identity, an explicitly stated upper-bound functional, and zero-float FLINT-Arb interval certification. We further prove analytically that $c_r^{(2)}(1) > c_r^{(2)}$ and $\alpha^*(r,1) < \alpha_{\mathrm{Li}}(r)$ hold strictly for every real $r \in (1,\infty)$.
 
-Third (Theorems~\ref{thm:nongaussian} and~\ref{thm:gaussian-summand}), quantifying the one-dimensional non-Gaussian counterexample remarked by Bobkov and Marsiglietti (2017), we compute the exact rational Epanechnikov value $N_2(X+X)/(2N_2(X)) = 53361/55778 \approx 0.956668$ and construct a degree-6 rational polynomial certifying $c_2^{(2)}(1) < 0.954175$ and $\alpha^*(2,1) > 1.072587$. Finally, integrating the sharp Carlen and Loss Nash inequality along the heat flow yields the exact global Gaussian-summand R\'enyi-2 EPI $N_2(X+Y) \ge N_2(X) + \kappa_d N_2(Y)$ for every $d \ge 1$ with $\kappa_d = j_{d/2,1}^2 |B_d|^{2/d} / (4\pi (1+d/2)^{1+2/d}) \to e/4$; in $d=1$, $\kappa_1 = 8\pi/27$ gives $(1+\kappa_1)/2 > 0.965421 > 0.954175$, proving that no Gaussian summand can participate in a one-dimensional extremizer.
+Third (Theorems~\ref{thm:nongaussian} and~\ref{thm:gaussian-summand}), quantifying the one-dimensional Epanechnikov counterexample noted by Bobkov and Marsiglietti (2017), we compute its exact rational value $N_2(X+X')/(2N_2(X)) = 53361/55778 \approx 0.956668$ and construct a degree-6 rational polynomial certifying $c_2^{(2)}(1) < 0.954175$ and $\alpha^*(2,1) > 1.072587$. Finally, integrating the sharp Carlen and Loss Nash inequality along the heat flow yields the exact global Gaussian-summand R\'enyi-2 EPI $N_2(X+Y) \ge N_2(X) + \kappa_d N_2(Y)$ for every $d \ge 1$ with $\kappa_d = j_{d/2,1}^2 |B_d|^{2/d} / (4\pi (1+d/2)^{1+2/d}) \to e/4$. In $d=1$, $\kappa_1 = 8\pi/27$ yields $(1+\kappa_1)/2 > 0.965421 > 0.954175$, excluding any Gaussian summand of weight $w_Y \in (0, 0.662] \cup [0.955, 1)$ (in particular, any equal-scale pair) from attaining $c_2^{(2)}(1)$.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -65,17 +64,17 @@ As $r \to 1^+$, $h_r(X)$ converges to the Shannon differential entropy $h_1(X) =
 \]
 with equality if and only if $X$ and $Y$ are Gaussian with proportional covariance matrices.
 
-For R\'enyi orders $r > 1$, the unit-constant inequality $N_r(X+Y) \ge N_r(X) + N_r(Y)$ fails in general. Bobkov and Chistyakov~\cite{BC2015} established the first universal multiplicative R\'enyi EPI in all dimensions: for independent $X_1,\dots,X_n$ in $\R^d$,
+For R\'enyi orders $r > 1$, unit-constant additivity $N_r(X+Y) \ge N_r(X) + N_r(Y)$ fails in general. Bobkov and Chistyakov~\cite{BC2015} established the universal multiplicative R\'enyi EPI in all dimensions: for independent $X_1,\dots,X_n$ in $\R^d$,
 \begin{equation}\label{eq:bc}
   N_r(X_1 + \dots + X_n) \ge c_r \sum_{k=1}^n N_r(X_k),
   \qquad c_r := \frac{1}{e}\, r^{\frac{1}{r-1}}.
 \end{equation}
-Ram and Sason~\cite{RS2016} refined~\eqref{eq:bc} for a fixed number $n \ge 2$ of summands by optimizing the exponents in the sharp Beckner, Brascamp, and Lieb Young inequality~\cite{Beckner1975,BL1976}, obtaining both a symmetric constant
+Ram and Sason~\cite{RS2016} refined~\eqref{eq:bc} for a fixed number $n \ge 2$ of summands by optimizing the exponents in the sharp Young inequality of Beckner~\cite{Beckner1975} and Brascamp and Lieb~\cite{BL1976} (see also Rioul~\cite{Rioul2018} for a transport proof), obtaining both a symmetric constant
 \begin{equation}\label{eq:rs1}
   N_r(X_1 + \dots + X_n) \ge c_r^{(n)} \sum_{k=1}^n N_r(X_k),
   \qquad c_r^{(n)} := r^{\frac{1}{r-1}} \left(1 - \frac{1}{n r'}\right)^{n r' - 1},
 \end{equation}
-where $r' := r/(r-1)$ is the H\"older conjugate of $r$, and a sharp scale-dependent bound (Ram and Sason~\cite[Theorem~2]{RS2016}): for any positive weights $w = (w_1,\dots,w_n) \in \Delta_{n-1}$ defined by $w_k := N_r(X_k) / \sum_{j=1}^n N_r(X_j)$,
+where $r' := r/(r-1)$ is the H\"older conjugate of $r$, and a scale-dependent bound (Ram and Sason~\cite[Theorem~2]{RS2016}; re-derived directly in Section~\ref{sec:thm1} for self-containment): for any positive weights $w = (w_1,\dots,w_n) \in \Delta_{n-1}$ defined by $w_k := N_r(X_k) / \sum_{j=1}^n N_r(X_j)$,
 \begin{equation}\label{eq:rs2}
   \frac{N_r(X_1 + \dots + X_n)}{\sum_{k=1}^n N_r(X_k)} \ge c_r^{(n)}(w) := \exp\!\left(\max_{t \in \Delta_{n-1}^\circ} f_0(t; w)\right),
 \end{equation}
@@ -83,33 +82,35 @@ where
 \begin{equation}\label{eq:f0}
   f_0(t; w) := \frac{\log r}{r-1} - \sum_{k=1}^n t_k \log\frac{t_k}{w_k} + r' \sum_{k=1}^n \left(1 - \frac{t_k}{r'}\right) \log\left(1 - \frac{t_k}{r'}\right).
 \end{equation}
-Motivated by the failure of unit-constant additivity, Bobkov and Marsiglietti~\cite{BM2017} introduced the power-modified R\'enyi EPI
+In the limiting case $r = \infty$ (maxima of densities, where $c_\infty = 1/e$), high-dimensional asymptotics for uniform distributions on Euclidean balls and Rogozin-type bounds have been studied by Bobkov and Chistyakov~\cite{BC2015max} and Madiman, Melbourne, and Xu~\cite{MMX2017}; further R\'enyi EPI refinements for structured classes were explored by Li, Marsiglietti, and Melbourne~\cite{LMM2019}.
+
+To restore additivity with unit coefficient, Bobkov and Marsiglietti~\cite[Theorem~1]{BM2017} introduced the power-modified R\'enyi EPI
 \begin{equation}\label{eq:pow-epi}
   N_r(X+Y)^\alpha \ge N_r(X)^\alpha + N_r(Y)^\alpha
 \end{equation}
-and proved~\eqref{eq:pow-epi} for $\alpha = \frac{r+1}{2} + \frac{1}{2}\sqrt{(r+1)^2 + 4}$ (growing linearly as $\alpha \sim r$). Jiange Li~\cite{Li2018} sharply improved the universal dimension-free exponent in~\eqref{eq:pow-epi} to
+and proved~\eqref{eq:pow-epi} for all $\alpha \ge \frac{r+1}{2}$ (which recovers $\alpha = 1$ as $r \to 1^+$). Jiange Li~\cite[Theorem~2.1]{Li2018} improved the universal dimension-free exponent in~\eqref{eq:pow-epi} to
 \begin{equation}\label{eq:li}
   \alpha_{\mathrm{Li}}(r) := \frac{\log 2}{\log\bigl(2 c_r^{(2)}\bigr)}
   = \left(1 + \frac{1}{\log 2}\left(\frac{\log r}{r-1} + \frac{r+1}{r-1}\log\frac{r+1}{2r}\right)\right)^{-1},
 \end{equation}
-which satisfies $\log(2 c_r^{(2)}) = \frac{\log r + 1 - 2\log 2}{r} + O(r^{-2}\log r)$ and therefore grows asymptotically as $\alpha_{\mathrm{Li}}(r) \sim \frac{r \log 2}{\log r}$ as $r \to \infty$. By testing one-dimensional uniform distributions, Bobkov and Marsiglietti~\cite[Proposition~3]{BM2017} established the lower bound $\alpha^*(r, d) \ge \max\bigl(1, \frac{(r-1)\log 2}{2\log((r+1)/2)}\bigr) \sim \frac{r \log 2}{2 \log r}$, leaving a factor-of-two asymptotic gap (and an unknown exact value at every finite $r$) highlighted in Li~\cite[Remark~2.2]{Li2018}.
+which satisfies $\log(2 c_r^{(2)}) = \frac{\log r + 1 - 2\log 2}{r} + O(r^{-2}\log r)$ and hence grows as $\alpha_{\mathrm{Li}}(r) \sim \frac{r \log 2}{\log r}$ as $r \to \infty$. By testing one-dimensional uniform distributions on $[0,1]$, Bobkov and Marsiglietti~\cite[Proposition~3]{BM2017} proved the lower bound $\alpha^*(r, d) \ge \max\bigl(1, \frac{(r-1)\log 2}{2\log((r+1)/2)}\bigr) \sim \frac{r \log 2}{2\log r}$, leaving a factor-of-two asymptotic gap (and an unknown exact value at every finite $r$) noted in Li~\cite[Remark~2.2]{Li2018}.
 
 For each dimension $d \ge 1$, order $r \in (1,\infty)$, and $n \ge 2$, define the optimal dimensional constants
 \begin{gather*}
   c_r^{(n)}(d) := \inf \frac{N_r(X_1 + \dots + X_n)}{\sum_{k=1}^n N_r(X_k)}, \\
   \alpha^*(r, d) := \inf\Bigl\{\alpha > 0 : N_r(X+Y)^\alpha \ge N_r(X)^\alpha + N_r(Y)^\alpha\Bigr\},
 \end{gather*}
-where the infima range over all independent random vectors with finite R\'enyi entropies in $\R^d$. By taking product measures, $c_r^{(n)}(d)$ is non-increasing in $d$ and $\alpha^*(r, d)$ is non-decreasing in $d$, with dimension-free limits
+where the infima range over all independent random vectors with finite R\'enyi entropies in $\R^d$. Define the dimension-free constants
 \[
-  c_r^{(n)}(\infty) := \inf_{d \ge 1} c_r^{(n)}(d) = \lim_{d \to \infty} c_r^{(n)}(d),
+  c_r^{(n)}(\infty) := \inf_{d \ge 1} c_r^{(n)}(d),
   \qquad
-  \alpha^*(r, \infty) := \sup_{d \ge 1} \alpha^*(r, d) = \lim_{d \to \infty} \alpha^*(r, d).
+  \alpha^*(r, \infty) := \sup_{d \ge 1} \alpha^*(r, d).
 \]
-Notice that for every $d \ge 1$, testing equal-scale distributions gives $2 c_r^{(2)}(d) \ge 2^{1/\alpha^*(r,d)}$, so $\alpha^*(r, d) \ge \log 2 / \log(2 c_r^{(2)}(d))$.
+Notice that for every $d \ge 1$, testing equal-scale distributions gives $2 c_r^{(2)}(d) \ge 2^{1/\alpha^*(r,d)}$, so $\alpha^*(r, d) \ge \log 2 / \log(2 c_r^{(2)}(d))$. (We do not assume monotonicity of $d \mapsto c_r^{(n)}(d)$; rather, the existence of the limits $\lim_{d \to \infty} c_r^{(n)}(d) = c_r^{(n)}(\infty)$ and $\lim_{d \to \infty} \alpha^*(r, d) = \alpha^*(r, \infty)$ follows directly from the sandwich in Theorem~\ref{thm:sharpness} and Corollary~\ref{cor:sharpness}.)
 
 \subsection*{Main Theorems}
 
-Our first theorem proves that the Ram and Sason Theorem~2 bound~\eqref{eq:rs2} is asymptotically exact pointwise for every weight vector $w \in \Delta_{n-1}$, every $n \ge 2$, and every $r \in (1,\infty)$, achieved by independent uniform distributions on centered Euclidean balls $B_d(0, \rho_k) \subset \R^d$.
+Our first theorem proves that the Ram and Sason Theorem~2 bound~\eqref{eq:rs2} is asymptotically exact pointwise for every finite order $r \in (1,\infty)$, every $n \ge 2$, and every weight vector $w \in \Delta_{n-1}$, attained by independent uniform distributions on centered Euclidean balls $B_d(0, \rho_k) \subset \R^d$.
 
 \begin{theorem}[Exact dimension-free sharpness]\label{thm:sharpness}
 Let $r \in (1,\infty)$, $n \ge 2$, and $w = (w_1,\dots,w_n) \in \Delta_{n-1}$ with $w_k > 0$ for all $k$. For each $d \ge n+1$, let $X_1^{(d)},\dots,X_n^{(d)}$ be independent random vectors with $X_k^{(d)} \sim \mathrm{Unif}\bigl(B_d(0, \sqrt{w_k})\bigr)$ so that $N_r(X_k^{(d)}) / \sum_{j=1}^n N_r(X_j^{(d)}) = w_k$. Then
@@ -122,18 +123,18 @@ Let $r \in (1,\infty)$, $n \ge 2$, and $w = (w_1,\dots,w_n) \in \Delta_{n-1}$ wi
 \begin{corollary}[Sharpness of Bobkov and Chistyakov, Ram and Sason, and Li]\label{cor:sharpness}
 For every $r \in (1,\infty)$ and every $n \ge 2$:
 \begin{enumerate}
-  \item $c_r^{(n)}(\infty) = c_r^{(n)} = r^{\frac{1}{r-1}} \bigl(1 - \frac{1}{n r'}\bigr)^{n r' - 1}$, so Ram and Sason~\cite[Theorem~1]{RS2016} is exact in the dimension-free regime.
+  \item $\lim_{d \to \infty} c_r^{(n)}(d) = c_r^{(n)}(\infty) = c_r^{(n)} = r^{\frac{1}{r-1}} \bigl(1 - \frac{1}{n r'}\bigr)^{n r' - 1}$, so Ram and Sason~\cite[Theorem~1]{RS2016} is exact in the dimension-free regime.
   \item $\inf_{n \ge 2} c_r^{(n)}(\infty) = \lim_{n \to \infty} c_r^{(n)}(\infty) = \frac{1}{e}\, r^{\frac{1}{r-1}} = c_r$, so Bobkov and Chistyakov~\cite{BC2015} is exact in the dimension-free and unbounded-summand regime.
-  \item $\alpha^*(r, \infty) = \alpha_{\mathrm{Li}}(r) = \frac{\log 2}{\log(2 c_r^{(2)})}$, so the Li~\cite{Li2018} power exponent is exact in the dimension-free regime, closing the factor-of-two asymptotic gap of~\cite{BM2017,Li2018}.
+  \item $\lim_{d \to \infty} \alpha^*(r, d) = \alpha^*(r, \infty) = \alpha_{\mathrm{Li}}(r) = \frac{\log 2}{\log(2 c_r^{(2)})}$, so the Li~\cite{Li2018} power exponent is exact in the dimension-free regime, closing the factor-of-two asymptotic gap of~\cite{BM2017,Li2018}.
 \end{enumerate}
 \end{corollary}
 
-In stark contrast to Theorem~\ref{thm:sharpness}, our second theorem proves that in fixed dimension $d=1$ there is an unconditional, universal strict gap separating $d=1$ from the Young and H\"older barrier, with explicit certified breakthroughs at $r=2$.
+In fixed dimension $d=1$, our second theorem proves that a strict dimensional gap separates $d=1$ from the Young and H\"older barrier for every $r \in (1,\infty)$, with certified quantitative bounds for $r=2$.
 
-\begin{theorem}[Fixed-dimension breakthrough and universal gap in $d=1$]\label{thm:1d-gap}
+\begin{theorem}[Fixed-dimension improvement and universal gap in $d=1$]\label{thm:1d-gap}
 \leavevmode
 \begin{enumerate}
-  \item[(a)] \textbf{Certified breakthrough for collision entropy ($r=2$).} For all independent real random variables $X,Y$ with finite $L^2$ densities (of arbitrary scales),
+  \item[(a)] \textbf{Certified bounds for collision entropy ($r=2$).} For all independent real random variables $X,Y$ with finite $L^2$ densities (of arbitrary scales),
   \begin{equation}\label{eq:thm2a-mult}
     N_2(X+Y) \ge \frac{171}{200}\bigl(N_2(X) + N_2(Y)\bigr)
   \end{equation}
@@ -141,7 +142,7 @@ In stark contrast to Theorem~\ref{thm:sharpness}, our second theorem proves that
   \begin{equation}\label{eq:thm2a-pow}
     N_2(X+Y)^{259/200} \ge N_2(X)^{259/200} + N_2(Y)^{259/200}.
   \end{equation}
-  In particular, $c_2^{(2)}(1) \ge \frac{171}{200} = 0.855 > \frac{27}{32} = 0.84375 = c_2^{(2)}(\infty)$ and $\alpha^*(2,1) \le \frac{259}{200} = 1.295 < \frac{\log 2}{\log(27/16)} \approx 1.32500 = \alpha^*(2,\infty)$.
+  In particular, $c_2^{(2)}(1) \ge \frac{171}{200} = 0.855 > \frac{27}{32} = 0.84375 = c_2^{(2)}(\infty)$ and $\alpha^*(2,1) \le \frac{259}{200} = 1.295 < \frac{\log 2}{\log(27/16)} \approx 1.32470 = \alpha^*(2,\infty)$.
   \item[(b)] \textbf{Universal strict gap for all orders.} For every real $r \in (1,\infty)$,
   \[
     c_r^{(2)}(1) > c_r^{(2)} = c_r^{(2)}(\infty)
@@ -151,28 +152,36 @@ In stark contrast to Theorem~\ref{thm:sharpness}, our second theorem proves that
 \end{enumerate}
 \end{theorem}
 
-The gap in Theorem~\ref{thm:1d-gap} naturally raises the question of how close $c_2^{(2)}(1)$ lies to the Gaussian value $1$. Bobkov and Marsiglietti~\cite[Section~V]{BM2017} noted that the Epanechnikov (Beta) density $f_{\mathrm{Ep}}(x) = \frac{3}{4}(1-x^2)\one_{[-1,1]}(x)$ violates the unit-constant R\'enyi-2 EPI in $d=1$. Our third theorem gives its exact rational ratio and constructs a sharper degree-6 rational polynomial witness approaching the unconstrained one-dimensional optimum.
+Bobkov and Marsiglietti~\cite[Section~V]{BM2017} noted that the Epanechnikov (Beta) density $f_{\mathrm{Ep}}(x) = \frac{3}{4}(1-x^2)\one_{[-1,1]}(x)$ violates the unit-constant R\'enyi-2 EPI in $d=1$. Our third theorem evaluates this counterexample in exact rational arithmetic and constructs a degree-6 rational polynomial witness giving sharper upper bounds on $c_2^{(2)}(1)$ and lower bounds on $\alpha^*(2,1)$.
 
-\begin{theorem}[Exact rational upper bounds on $c_2^{(2)}(1)$ and lower bound on $\alpha^*(2,1)$]\label{thm:nongaussian}
+\begin{theorem}[Exact rational bounds on $c_2^{(2)}(1)$ and $\alpha^*(2,1)$]\label{thm:nongaussian}
 \leavevmode
 \begin{enumerate}
   \item[(a)] If $X, X'$ are independent copies with the Epanechnikov density $f_{\mathrm{Ep}}(x) = \frac{3}{4}(1-x^2)\one_{[-1,1]}(x)$, then $\|f_{\mathrm{Ep}}\|_2^2 = \frac{3}{5}$, $\|f_{\mathrm{Ep}} * f_{\mathrm{Ep}}\|_2^2 = \frac{167}{385}$, and
   \[
-    \frac{N_2(X + X')}{2 N_2(X)} = \frac{53361}{55778} \approx 0.9566675 < 1.
+    \frac{N_2(X + X')}{2 N_2(X)} = \frac{53361}{55778} \approx 0.9566675 < 1,
+    \qquad
+    \alpha^*(2,1) \ge \frac{\log 2}{\log(106722/55778)} \approx 1.068274.
   \]
   \item[(b)] If $X, X'$ are independent copies with normalized degree-6 rational polynomial density proportional to $(1-x^2) + \frac{27}{73}(1-x^2)^2 + \frac{9}{74}(1-x^2)^3$ on $[-1,1]$, then
   \[
-    c_2^{(2)}(1) \le \frac{N_2(X+X')}{2 N_2(X)} < 0.954175
-    \qquad\text{and}\qquad
-    \alpha^*(2, 1) > 1.072587.
+    R_6 := \frac{\|f * f\|_2^2}{\|f\|_2^2}
+    = \frac{570989921896927167885869}{788782631073997529690133},
   \]
+  giving the exact rational ratio
+  \begin{align*}
+    c_2^{(2)}(1) &\le \frac{N_2(X+X')}{2 N_2(X)} = \frac{1}{2 R_6^2} \\
+    &= \frac{622178039084018093318443079360088114838997557689}{652058981815717974544580998288927669582019770322}
+    < 0.954175
+  \end{align*}
+  and $\alpha^*(2, 1) \ge \frac{\log 2}{\log(1/R_6^2)} > 1.072587$.
 \end{enumerate}
 \end{theorem}
 
-Finally, building on the local heat-flow and Nash inequality connection in~\cite{BM2017,CL1993}, we integrate the sharp Carlen and Loss inequality to determine the exact global Gaussian-summand R\'enyi-2 EPI in arbitrary dimension $d \ge 1$, establishing a structural obstruction that excludes Gaussian distributions from participating even as a single summand of a one-dimensional extremizer.
+Finally, integrating the sharp Carlen and Loss Nash inequality~\cite{CL1993} along the heat flow (extending the local $\alpha=1$ test in Bobkov and Marsiglietti~\cite[Section~V]{BM2017}) yields the exact global Gaussian-summand R\'enyi-2 EPI in arbitrary dimension $d \ge 1$, together with a scale-explicit exclusion of Gaussian summands in $d=1$.
 
 \begin{theorem}[Exact sharp Gaussian-summand R\'enyi-2 EPI in all dimensions]\label{thm:gaussian-summand}
-For every dimension $d \ge 1$, every random vector $X$ in $\R^d$ with $f_X \in L^1 \cap L^2(\R^d)$, and every independent nondegenerate Gaussian vector $Y \sim \mathcal{N}(\mu, \Sigma)$ in $\R^d$,
+For every dimension $d \ge 1$, every random vector $X$ in $\R^d$ with $f_X \in L^1 \cap L^2(\R^d)$, and every independent nondegenerate Gaussian vector $Y \sim \mathcal{N}(m, \Sigma)$ in $\R^d$,
 \begin{equation}\label{eq:gauss-summand}
   N_2(X + Y) \ge N_2(X) + \kappa_d \, N_2(Y),
   \qquad
@@ -181,11 +190,11 @@ For every dimension $d \ge 1$, every random vector $X$ in $\R^d$ with $f_X \in L
 where $j_{\nu,1}$ denotes the first positive zero of the Bessel function $J_\nu$ and $|B_d| = \pi^{d/2}/\Gamma(d/2+1)$ is the volume of the Euclidean unit ball in $\R^d$. The constant $\kappa_d$ is exact: equality is achieved asymptotically as $\Sigma \to 0$ when $X$ has the compactly supported Carlen and Loss radial Bessel density. Moreover:
 \begin{enumerate}
   \item $\lim_{d \to \infty} \kappa_d = \frac{e}{4} \approx 0.679570$.
-  \item In $d=1$, $\kappa_1 = \frac{8\pi}{27} \approx 0.930842$. In particular, for any independent real $X, Y$ with $N_2(X) = N_2(Y)$ and $Y$ Gaussian,
+  \item In $d=1$, $\kappa_1 = \frac{8\pi}{27} \approx 0.930842$. For any independent real $X, Y$ with $Y$ Gaussian and relative Gaussian weight $w_Y := N_2(Y)/(N_2(X)+N_2(Y))$,
   \[
-    \frac{N_2(X+Y)}{2 N_2(X)} \ge \frac{1 + \kappa_1}{2} = \frac{27 + 8\pi}{54} > 0.965421 > 0.954175 > c_2^{(2)}(1),
+    \frac{N_2(X+Y)}{N_2(X) + N_2(Y)} \ge \max\bigl(w_Y,\; 1 - (1 - \kappa_1) w_Y\bigr).
   \]
-  so no pair $(X, Y)$ with a Gaussian summand can attain the one-dimensional infimum $c_2^{(2)}(1)$.
+  In particular, whenever $w_Y \in (0, 0.662] \cup [0.955, 1)$ (including the equal-scale case $w_Y = 1/2$, where the bound is $(1+\kappa_1)/2 = (27+8\pi)/54 > 0.965421$), the ratio strictly exceeds $0.954175 > c_2^{(2)}(1)$. Thus no pair $(X,Y)$ with a Gaussian summand in this weight range can attain $c_2^{(2)}(1)$.
 \end{enumerate}
 \end{theorem}
 
@@ -196,31 +205,48 @@ Table~\ref{tab:summary} summarizes the resulting landscape for collision entropy
 \caption{Summary of exact values and certified bounds for the R\'enyi-2 entropy power inequalities ($r=2, n=2$).}
 \label{tab:summary}
 \vspace{4pt}
+{\small
 \begin{tabular}{@{}lll@{}}
 \toprule
 Quantity & Prior Best (2015 to 2018) & This Paper \\
 \midrule
 $c_2^{(2)}(\infty)$ & $\ge 27/32 = 0.84375$~\cite{RS2016} & $= 27/32 = 0.84375$ (exact, Thm.~\ref{thm:sharpness}) \\
 $c_2(\infty) = \inf_n c_2^{(n)}(\infty)$ & $\ge 2/e \approx 0.73576$~\cite{BC2015} & $= 2/e \approx 0.73576$ (exact, Cor.~\ref{cor:sharpness}) \\
-$\alpha^*(2, \infty)$ & $\le \frac{\log 2}{\log(27/16)} \approx 1.32500$~\cite{Li2018} & $= \frac{\log 2}{\log(27/16)} \approx 1.32500$ (exact, Cor.~\ref{cor:sharpness}) \\
-$c_2^{(2)}(1)$ & $\in [0.84375,\; 1]$ & $\in [0.855,\; 0.954175)$ (Thms.~\ref{thm:1d-gap},~\ref{thm:nongaussian}) \\
-$\alpha^*(2, 1)$ & $\in [1,\; 1.32500]$ & $\in (1.072587,\; 1.295]$ (Thms.~\ref{thm:1d-gap},~\ref{thm:nongaussian}) \\
-Gaussian-summand $\kappa_d$ & Nash heat flow~\cite{CL1993} & Exact $\kappa_1 = 8\pi/27$, $\kappa_d \to e/4$ (Thm.~\ref{thm:gaussian-summand}) \\
+$\alpha^*(2, \infty)$ & $\le \frac{\log 2}{\log(27/16)} \approx 1.32470$~\cite{Li2018} & $= \frac{\log 2}{\log(27/16)} \approx 1.32470$ (exact, Cor.~\ref{cor:sharpness}) \\
+$c_2^{(2)}(1)$ & $\in [0.84375,\; 0.95667]$~\cite{RS2016,BM2017} & $\in [0.855,\; 0.954175)$ (Thms.~\ref{thm:1d-gap},~\ref{thm:nongaussian}) \\
+$\alpha^*(2, 1)$ & $\in [1.06827,\; 1.32470]$~\cite{BM2017,Li2018} & $\in (1.072587,\; 1.295]$ (Thms.~\ref{thm:1d-gap},~\ref{thm:nongaussian}) \\
+Gaussian-summand $\kappa_d$ & Local heat-flow test~\cite{BM2017,CL1993} & Global $\kappa_d$, $\kappa_1 = 8\pi/27$, $\kappa_d \to e/4$ (Thm.~\ref{thm:gaussian-summand}) \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
-\section{Proof of Theorem~\ref{thm:sharpness}: Wishart and Gram Small-Ball Duality}
+\section{Proof of Theorem~\ref{thm:sharpness}: Wishart and Gram Small-Ball Duality}\label{sec:thm1}
 
-Let $r \in (1,\infty)$, $r' = r/(r-1)$, $n \ge 2$, and $w = (w_1,\dots,w_n) \in \Delta_{n-1}$ with $w_k > 0$. By Ram and Sason~\cite[Theorem~2]{RS2016}, the lower bound
+Let $r \in (1,\infty)$, $r' = r/(r-1)$, $n \ge 2$, and $w = (w_1,\dots,w_n) \in \Delta_{n-1}$ with $w_k > 0$.
+
+\subsection{Self-Contained Derivation of the Ram and Sason Lower Bound}
+
+For completeness, we verify that~\eqref{eq:rs2} with $f_0$ given by~\eqref{eq:f0} holds for all independent random vectors $X_1,\dots,X_n$ in $\R^d$ with weights $w_k = N_r(X_k)/\sum_j N_r(X_j)$. Fix any $t \in \Delta_{n-1}^\circ$ and define exponents $p_k \in (1, r)$ by $1/p_k' := t_k / r'$, so $1/p_k = 1 - t_k/r'$ and $\sum_{k=1}^n 1/p_k = n - 1/r' = n - 1 + 1/r$. By the sharp $n$-fold Young inequality~\cite{Beckner1975,BL1976},
 \[
-  \liminf_{d \to \infty} \frac{N_r\bigl(X_1^{(d)} + \dots + X_n^{(d)}\bigr)}{\sum_{k=1}^n N_r\bigl(X_k^{(d)}\bigr)} \ge c_r^{(n)}(w)
+  \|f_1 * \dots * f_n\|_r \le \left(\frac{\prod_{k=1}^n C_{p_k}}{C_r}\right)^d \prod_{k=1}^n \|f_k\|_{p_k},
+  \qquad C_q := \frac{q^{1/(2q)}}{(q')^{1/(2q')}}.
 \]
-holds for all independent random vectors. It therefore suffices to prove the matching upper bound $\limsup_{d \to \infty} \le c_r^{(n)}(w)$ for $X_k^{(d)} \sim \mathrm{Unif}\bigl(B_d(0, \sqrt{w_k})\bigr)$.
+By H\"older interpolation $\|f_k\|_{p_k} \le \|f_k\|_1^{1-t_k}\|f_k\|_r^{t_k} = \|f_k\|_r^{t_k}$ (since $1/p_k = (1-t_k) + t_k/r$). Raising to the power $-2r'/d$ and dividing by $\sum_j N_r(X_j)$ gives
+\[
+  \frac{N_r(X_1 + \dots + X_n)}{\sum_{j=1}^n N_r(X_j)}
+  \ge \left(\frac{C_r}{\prod_{k=1}^n C_{p_k}}\right)^{2r'} \prod_{k=1}^n w_k^{t_k}.
+\]
+Taking logarithms and substituting
+\[
+  2r'\log C_r = \frac{\log r}{r-1} - \log r',
+  \qquad
+  -2r'\log C_{p_k} = r'\left(1 - \frac{t_k}{r'}\right)\log\left(1 - \frac{t_k}{r'}\right) + t_k \log\frac{r'}{t_k},
+\]
+and using $\sum_{k=1}^n t_k \log r' = \log r'$, we obtain $\log\bigl(N_r(\sum X_k)/\sum N_r(X_k)\bigr) \ge f_0(t; w)$. Maximizing over $t \in \Delta_{n-1}^\circ$ gives $\liminf_{d\to\infty} \ge c_r^{(n)}(w)$. It therefore suffices to prove the matching upper bound $\limsup_{d \to \infty} \le c_r^{(n)}(w)$ for $X_k^{(d)} \sim \mathrm{Unif}\bigl(B_d(0, \sqrt{w_k})\bigr)$.
 
-\subsection{Step 1: H\"older Small-Ball Bound and Wishart and Gram Density}
+\subsection{H\"older Small-Ball Bound and Wishart and Gram Density}
 
-Let $\omega_d := |B_d(0,1)| = \pi^{d/2}/\Gamma(d/2+1)$. Since $X_k^{(d)}$ has density $(\omega_d w_k^{d/2})^{-1}\one_{B_d(0,\sqrt{w_k})}$, a direct computation gives
+Let $\omega_d := |B_d(0,1)| = \pi^{d/2}/\Gamma(d/2+1)$. Since $X_k^{(d)}$ has density $(\omega_d w_k^{d/2})^{-1}\one_{B_d(0,\sqrt{w_k})}$, direct computation gives
 \[
   h_r\bigl(X_k^{(d)}\bigr) = \log\bigl(\omega_d w_k^{d/2}\bigr),
   \qquad
@@ -235,25 +261,25 @@ independently of $r$. Let $S_n^{(d)} := X_1^{(d)} + \dots + X_n^{(d)}$ and let $
   \le \bigl(\omega_d R^d\bigr)^{1/r'} \|f_{S_n^{(d)}}\|_r
   = \bigl(\omega_d R^d\bigr)^{1/r'} N_r\bigl(S_n^{(d)}\bigr)^{-\frac{d}{2r'}}.
 \]
-Raising both sides to the power $-2r'/d$ and dividing by $\sum_{k=1}^n N_r(X_k^{(d)}) = \omega_d^{2/d}$, we obtain for every $R > 0$ and every $d \ge 1$ the exact small-ball upper bound
+Raising both sides to the power $-2r'/d$ and dividing by $\sum_{k=1}^n N_r(X_k^{(d)}) = \omega_d^{2/d}$, we obtain for every $R > 0$ and every $d \ge 1$ the small-ball upper bound
 \begin{equation}\label{eq:small-ball}
   \frac{N_r\bigl(S_n^{(d)}\bigr)}{\sum_{k=1}^n N_r\bigl(X_k^{(d)}\bigr)}
   \le R^2 \, \Prob\bigl(\|S_n^{(d)}\|_2 \le R\bigr)^{-\frac{2r'}{d}}.
 \end{equation}
 
-Now let $d \ge n+1$, stack the vectors $X_1^{(d)},\dots,X_n^{(d)}$ as the columns of the random $d \times n$ matrix $Y$, and consider the $n \times n$ Gram matrix $G := Y^T Y \in \mathcal{S}_+^n$. The constraint $X_k^{(d)} \in B_d(0, \sqrt{w_k})$ for all $k$ is equivalent to $G_{kk} \le w_k$ for all $k$, and $\|S_n^{(d)}\|_2^2 = \one^T G \one$, where $\one = (1,\dots,1)^T \in \R^n$. By the standard Stiefel and Wishart polar decomposition~\cite[Theorem~2.1.14]{Muirhead1982}, the pushforward of Lebesgue measure on $\R^{d \times n}$ under $Y \mapsto G = Y^T Y$ is
+Now let $d \ge n+1$, stack $X_1^{(d)},\dots,X_n^{(d)}$ as the columns of the random $d \times n$ matrix $Y$, and consider the $n \times n$ Gram matrix $G := Y^T Y \in \mathcal{S}_+^n$. The constraint $X_k^{(d)} \in B_d(0, \sqrt{w_k})$ for all $k$ is equivalent to $G_{kk} \le w_k$ for all $k$, and $\|S_n^{(d)}\|_2^2 = \one^T G \one$, where $\one = (1,\dots,1)^T \in \R^n$. By the Stiefel and Wishart polar decomposition~\cite[Theorem~2.1.14]{Muirhead1982}, the pushforward of Lebesgue measure on $\R^{d \times n}$ under $Y \mapsto G = Y^T Y$ is
 \[
   dY = \frac{\pi^{dn/2}}{\Gamma_n(d/2)}\, (\det G)^{\frac{d-n-1}{2}}\, dG,
   \qquad
   \Gamma_n(d/2) := \pi^{n(n-1)/4} \prod_{j=1}^n \Gamma\!\left(\frac{d-j+1}{2}\right),
 \]
-where $dG = \prod_{1 \le i \le j \le n} dG_{ij}$ is Lebesgue measure on the symmetric matrix cone $\mathcal{S}_+^n$. Dividing by the product volume $\prod_{k=1}^n (\omega_d w_k^{d/2})$, the exact probability density of $G$ on $\Omega(w) := \{G \in \mathcal{S}_+^n : G_{kk} \le w_k \;\forall k\}$ is
+where $dG = \prod_{1 \le i \le j \le n} dG_{ij}$ is Lebesgue measure on $\mathcal{S}_+^n$. Dividing by $\prod_{k=1}^n (\omega_d w_k^{d/2})$, the exact probability density of $G$ on $\Omega(w) := \{G \in \mathcal{S}_+^n : G_{kk} \le w_k \;\forall k\}$ is
 \begin{equation}\label{eq:wishart}
   p_{d,n}(G) = C_{d,n}\, \frac{(\det G)^{\frac{d-n-1}{2}}}{\prod_{k=1}^n w_k^{d/2}},
   \qquad
   C_{d,n} := \frac{\Gamma(d/2 + 1)^n}{\pi^{n(n-1)/4} \prod_{j=1}^n \Gamma\bigl((d-j+1)/2\bigr)}.
 \end{equation}
-Notice that by Stirling's formula, for fixed $n$, $\Gamma(d/2+1)/\Gamma((d-j+1)/2) \sim (d/2)^{(j+1)/2}$, so $C_{d,n}$ grows only polynomially in $d$, and hence $\lim_{d \to \infty} C_{d,n}^{-2r'/d} = 1$.
+By Stirling's formula, for fixed $n$, $\Gamma(d/2+1)/\Gamma((d-j+1)/2) \sim (d/2)^{(j+1)/2}$, so $C_{d,n}$ grows polynomially in $d$, and hence $\lim_{d \to \infty} C_{d,n}^{-2r'/d} = 1$.
 
 \begin{lemma}[Asymptotic variational upper bound]\label{lem:variational}
 For any positive-definite matrix $G_* \in \mathcal{S}_+^n$ satisfying $(G_*)_{kk} \le w_k$ for all $k \in \{1,\dots,n\}$ and $R_*^2 := \one^T G_* \one > 0$,
@@ -264,11 +290,11 @@ For any positive-definite matrix $G_* \in \mathcal{S}_+^n$ satisfying $(G_*)_{kk
 \end{lemma}
 
 \begin{proof}
-Fix any $\varepsilon \in (0, 1/4)$ and define $G_\varepsilon := (1-\varepsilon) G_* \in \mathcal{S}_+^n$. Then $(G_\varepsilon)_{kk} \le (1-\varepsilon) w_k < w_k$ for all $k$ and $\one^T G_\varepsilon \one = (1-\varepsilon) R_*^2 < R_*^2$. By continuity of the eigenvalues, diagonal entries, quadratic form $G \mapsto \one^T G \one$, and determinant, there exists $\delta = \delta(\varepsilon) > 0$ such that the Euclidean ball $U_\delta(G_\varepsilon) \subset \mathcal{S}_+^n$ lies entirely inside $\{G \in \Omega(w) : \one^T G \one < R_*^2\}$ and satisfies $\det G \ge (1-2\varepsilon)^n \det G_*$ on $U_\delta(G_\varepsilon)$. Integrating~\eqref{eq:wishart} over $U_\delta(G_\varepsilon)$ gives, for all $d \ge n+1$,
+Fix any $\varepsilon \in (0, 1/4)$ and define $G_\varepsilon := (1-\varepsilon) G_* \in \mathcal{S}_+^n$. Then $(G_\varepsilon)_{kk} \le (1-\varepsilon) w_k < w_k$ for all $k$ and $\one^T G_\varepsilon \one = (1-\varepsilon) R_*^2 < R_*^2$. By continuity of the eigenvalues, diagonal entries, quadratic form $G \mapsto \one^T G \one$, and determinant, there exists $\delta = \delta(\varepsilon) > 0$ such that the Euclidean ball $U_\delta(G_\varepsilon) \subset \mathcal{S}_+^n$ lies entirely inside $\{G \in \Omega(w) : \one^T G \one < R_*^2\}$ and satisfies both $\det G \ge (1-2\varepsilon)^n \det G_*$ and $\det G \le \det G_*$ on $U_\delta(G_\varepsilon)$. Writing $(\det G)^{(d-n-1)/2} = (\det G)^{d/2} (\det G)^{-(n+1)/2}$ and integrating~\eqref{eq:wishart} over $U_\delta(G_\varepsilon)$ gives, for all $d \ge n+1$,
 \[
   \Prob\bigl(\|S_n^{(d)}\|_2 \le R_*\bigr)
   \ge C_{d,n}\, \Vol\bigl(U_\delta(G_\varepsilon)\bigr)\,
-  \bigl((1-2\varepsilon)^n \det G_*\bigr)^{-\frac{n+1}{2}}
+  (\det G_*)^{-\frac{n+1}{2}}
   \left(\frac{(1-2\varepsilon)^n \det G_*}{\prod_{k=1}^n w_k}\right)^{d/2}.
 \]
 Substituting into~\eqref{eq:small-ball} with $R = R_*$ and letting $d \to \infty$ (with fixed $\varepsilon > 0$) eliminates every factor independent of $d$ as well as $C_{d,n}^{-2r'/d} \to 1$, yielding
@@ -279,60 +305,59 @@ Substituting into~\eqref{eq:small-ball} with $R = R_*$ and letting $d \to \infty
 Letting $\varepsilon \to 0^+$ establishes~\eqref{eq:gram-limsup}.
 \end{proof}
 
-\subsection{Step 2: Explicit Sherman and Morrison Construction from Ram and Sason KKT}
+\subsection{Explicit Sherman and Morrison Construction from Ram and Sason KKT}
 
-We now construct the exact matrix $G_*$ matching~\eqref{eq:rs2}. Consider the smooth function $f_0(t; w)$ of~\eqref{eq:f0} on the open simplex $\Delta_{n-1}^\circ = \{t \in (0,1)^n : \sum_{k=1}^n t_k = 1\}$. Because $t_k \in (0,1)$ and $r' > 1$, every term $1 - t_k/r'$ is strictly positive on the compact closure $\Delta_{n-1}$, and as $t_k \to 0^+$ we have $\partial f_0 / \partial t_k = -\log(t_k/w_k) - 2 - \log(1 - t_k/r') \to +\infty$. Consequently, $f_0(\cdot; w)$ attains its global maximum at an interior point $t^* = (t_1^*,\dots,t_n^*) \in \Delta_{n-1}^\circ$ satisfying the first-order KKT optimality condition: there exists a constant $\kappa > 0$ such that
+Consider the continuous function $f_0(t; w)$ of~\eqref{eq:f0} on the compact simplex $\Delta_{n-1}$. Because $t_k \in [0,1]$ and $r' > 1$, every term $1 - t_k/r'$ is bounded away from zero on $\Delta_{n-1}$, and as $t_k \to 0^+$ we have $\partial f_0 / \partial t_k = -\log(t_k/w_k) - 2 - \log(1 - t_k/r') \to +\infty$. Consequently, $f_0(\cdot; w)$ attains its global maximum at some interior point $t^* = (t_1^*,\dots,t_n^*) \in \Delta_{n-1}^\circ$ satisfying the first-order KKT condition: there exists a multiplier $\mu > 0$ such that
 \begin{equation}\label{eq:kkt}
-  t_k^* \left(1 - \frac{t_k^*}{r'}\right) = \kappa w_k \qquad \text{for all } k = 1,\dots,n.
+  t_k^* \left(1 - \frac{t_k^*}{r'}\right) = \mu w_k \qquad \text{for all } k = 1,\dots,n.
 \end{equation}
-(Note that since $r' > 1$ and $\sum_{k=1}^n t_k^* = 1$, at most one coordinate can satisfy $t_k^* > r'/2$, and~\eqref{eq:kkt} holds uniformly in both regimes.)
 
-Define positive numbers $d_k := t_k^* / \kappa > 0$ ($k=1,\dots,n$) and $\beta := (r-1)\kappa > 0$. Notice that
+Define positive scalars $\lambda_k := t_k^* / \mu > 0$ ($k=1,\dots,n$) and $\beta := (r-1)\mu > 0$, and let $\lambda := (\lambda_1,\dots,\lambda_n)^T$. Then
 \[
-  S := \sum_{k=1}^n d_k = \frac{1}{\kappa} \sum_{k=1}^n t_k^* = \frac{1}{\kappa},
+  S := \sum_{k=1}^n \lambda_k = \frac{1}{\mu} \sum_{k=1}^n t_k^* = \frac{1}{\mu},
   \qquad
-  1 + \beta S = 1 + (r-1)\kappa \cdot \frac{1}{\kappa} = r.
+  1 + \beta S = 1 + (r-1)\mu \cdot \frac{1}{\mu} = r.
 \]
 Define the symmetric positive-definite inverse Gram matrix
 \[
-  G_*^{-1} := \operatorname{diag}\bigl(d_1^{-1},\dots,d_n^{-1}\bigr) + \beta\, \one \one^T \succ 0.
+  G_*^{-1} := \operatorname{diag}\bigl(\lambda_1^{-1},\dots,\lambda_n^{-1}\bigr) + \beta\, \one \one^T \succ 0.
 \]
 By the Sherman and Morrison formula and the matrix determinant lemma,
 \begin{equation}\label{eq:sm-explicit}
-  G_* = \operatorname{diag}(d_1,\dots,d_n) - \frac{\beta}{1 + \beta S}\, d d^T
-      = \operatorname{diag}(d_1,\dots,d_n) - \frac{(r-1)\kappa}{r}\, d d^T \succ 0,
+  G_* = \operatorname{diag}(\lambda_1,\dots,\lambda_n) - \frac{\beta}{1 + \beta S}\, \lambda \lambda^T
+      = \operatorname{diag}(\lambda_1,\dots,\lambda_n) - \frac{(r-1)\mu}{r}\, \lambda \lambda^T \succ 0,
 \end{equation}
-where $d = (d_1,\dots,d_n)^T$, and
+and
 \[
-  \det G_* = \frac{\prod_{k=1}^n d_k}{1 + \beta S} = \frac{1}{r} \prod_{k=1}^n \frac{t_k^*}{\kappa}.
+  \det G_* = \frac{\prod_{k=1}^n \lambda_k}{1 + \beta S} = \frac{1}{r} \prod_{k=1}^n \frac{t_k^*}{\mu}.
 \]
-We now verify the three structural identities for $G_*$:
+We verify the three structural identities for $G_*$:
 \begin{enumerate}
   \item \emph{Diagonal feasibility:} Using $1/r' = (r-1)/r$ and~\eqref{eq:kkt},
   \[
-    (G_*)_{kk} = d_k - \frac{(r-1)\kappa}{r} d_k^2
-               = \frac{t_k^*}{\kappa}\left(1 - \frac{t_k^*}{r'}\right)
-               = \frac{\kappa w_k}{\kappa} = w_k \qquad \text{for all } k = 1,\dots,n.
+    (G_*)_{kk} = \lambda_k - \frac{(r-1)\mu}{r} \lambda_k^2
+               = \frac{t_k^*}{\mu}\left(1 - \frac{t_k^*}{r'}\right)
+               = \frac{\mu w_k}{\mu} = w_k \qquad \text{for all } k = 1,\dots,n.
   \]
   \item \emph{Squared radius $R_*^2 = \one^T G_* \one$:}
   \[
-    R_*^2 = \one^T G_* \one = S - \frac{\beta}{1 + \beta S} S^2 = \frac{S}{1 + \beta S} = \frac{1}{r \kappa}.
+    R_*^2 = \one^T G_* \one = S - \frac{\beta}{1 + \beta S} S^2 = \frac{S}{1 + \beta S} = \frac{1}{r \mu}.
   \]
-  \item \emph{Determinant ratio:} Substituting $\kappa w_k = t_k^*(1 - t_k^*/r')$ from~\eqref{eq:kkt},
+  \item \emph{Determinant ratio:} Substituting $\mu w_k = t_k^*(1 - t_k^*/r')$ from~\eqref{eq:kkt},
   \[
     \frac{\det G_*}{\prod_{k=1}^n w_k}
-    = \frac{1}{r} \prod_{k=1}^n \frac{t_k^*}{\kappa w_k}
+    = \frac{1}{r} \prod_{k=1}^n \frac{t_k^*}{\mu w_k}
     = \frac{1}{r} \prod_{k=1}^n \left(1 - \frac{t_k^*}{r'}\right)^{-1}.
   \]
 \end{enumerate}
 
-Finally, we take the logarithm of the right-hand side of~\eqref{eq:gram-limsup} for this $G_*$:
+Taking the logarithm of the right-hand side of~\eqref{eq:gram-limsup} for this $G_*$,
 \begin{align*}
   \log\!\left[R_*^2 \left(\frac{\det G_*}{\prod_{k=1}^n w_k}\right)^{-r'}\right]
-  &= -\log r - \log \kappa + r'\log r + r'\sum_{k=1}^n \log\left(1 - \frac{t_k^*}{r'}\right) \\
-  &= \frac{\log r}{r-1} - \sum_{k=1}^n t_k^* \log \kappa + r'\sum_{k=1}^n \log\left(1 - \frac{t_k^*}{r'}\right),
+  &= -\log r - \log \mu + r'\log r + r'\sum_{k=1}^n \log\left(1 - \frac{t_k^*}{r'}\right) \\
+  &= \frac{\log r}{r-1} - \sum_{k=1}^n t_k^* \log \mu + r'\sum_{k=1}^n \log\left(1 - \frac{t_k^*}{r'}\right),
 \end{align*}
-where we used $r' - 1 = \frac{1}{r-1}$ and $\sum_{k=1}^n t_k^* = 1$. Substituting $\log \kappa = \log(t_k^*/w_k) + \log(1 - t_k^*/r')$ from~\eqref{eq:kkt} in the middle sum gives
+where we used $r' - 1 = \frac{1}{r-1}$ and $\sum_{k=1}^n t_k^* = 1$. Substituting $\log \mu = \log(t_k^*/w_k) + \log(1 - t_k^*/r')$ from~\eqref{eq:kkt} in the middle sum gives
 \begin{align*}
   \log\!\left[R_*^2 \left(\frac{\det G_*}{\prod_{k=1}^n w_k}\right)^{-r'}\right]
   &= \frac{\log r}{r-1} - \sum_{k=1}^n t_k^* \log\frac{t_k^*}{w_k}
@@ -342,7 +367,7 @@ where we used $r' - 1 = \frac{1}{r-1}$ and $\sum_{k=1}^n t_k^* = 1$. Substitutin
 Applying Lemma~\ref{lem:variational} completes the proof of Theorem~\ref{thm:sharpness}. \qed
 
 \begin{proof}[Proof of Corollary~\ref{cor:sharpness}]
-Setting $w_k = 1/n$ in Theorem~\ref{thm:sharpness}, symmetry gives $t_k^* = 1/n$, and $f_0(t^*; w) = \frac{\log r}{r-1} + (n r' - 1)\log(1 - \frac{1}{n r'})$, so $c_r^{(n)}(\infty) = c_r^{(n)}$. Letting $n \to \infty$ gives $\lim_{n \to \infty} c_r^{(n)} = e^{-1} r^{1/(r-1)} = c_r$. Finally, for $n=2$ and equal weights $w_1 = w_2 = 1/2$, Theorem~\ref{thm:sharpness} gives $c_r^{(2)}(\infty) = c_r^{(2)}$, whence $\alpha^*(r, \infty) \ge \frac{\log 2}{\log(2 c_r^{(2)})} = \alpha_{\mathrm{Li}}(r)$; combined with Li's upper bound $\alpha^*(r, d) \le \alpha_{\mathrm{Li}}(r)$~\cite[Theorem~2.1]{Li2018}, we conclude $\alpha^*(r, \infty) = \alpha_{\mathrm{Li}}(r)$.
+Setting $w_k = 1/n$ in Theorem~\ref{thm:sharpness}, we obtain for every $d \ge n+1$ the sandwich $c_r^{(n)} \le c_r^{(n)}(d) \le N_r(S_n^{(d)})/(n N_r(X_1^{(d)}))$, whose right-hand side converges to $c_r^{(n)}((1/n,\dots,1/n)) = c_r^{(n)}$ as $d \to \infty$ (since $f_0(t; (1/n,\dots,1/n))$ is maximized at $t_k^* = 1/n$ by Ram and Sason~\cite[Theorem~1]{RS2016}, and in any case $c_r^{(n)} \le c_r^{(n)}(w) \le \exp(f_0(1/n,\dots,1/n)) = c_r^{(n)}$). Thus $\lim_{d\to\infty} c_r^{(n)}(d) = c_r^{(n)}(\infty) = c_r^{(n)}$. Letting $n \to \infty$ gives $\lim_{n \to \infty} c_r^{(n)} = e^{-1} r^{1/(r-1)} = c_r$. Finally, for $n=2$ and equal weights $w_1 = w_2 = 1/2$, we have $\alpha_{\mathrm{Li}}(r) \ge \alpha^*(r, d) \ge \frac{\log 2}{\log(2 c_r^{(2)}(d))} \to \frac{\log 2}{\log(2 c_r^{(2)})} = \alpha_{\mathrm{Li}}(r)$ as $d \to \infty$, proving $\lim_{d\to\infty} \alpha^*(r, d) = \alpha^*(r, \infty) = \alpha_{\mathrm{Li}}(r)$.
 \end{proof}
 
 \begin{table}[ht]
@@ -359,7 +384,7 @@ Ratio & $1.125000$ & $1.087854$ & $1.039279$ & $0.988171$ & $0.943267$ & $0.9086
 \end{tabular}
 \end{table}
 
-\section{Proof of Theorem~\ref{thm:1d-gap}: Breaking the Young and H\"older Barrier in \texorpdfstring{$d=1$}{d=1}}
+\section{Proof of Theorem~\ref{thm:1d-gap}: Fixed-Dimension Gap in \texorpdfstring{$d=1$}{d=1}}
 
 \subsection{Symmetric Decreasing Rearrangement and Scale Normalization}
 
@@ -370,7 +395,7 @@ For every $r \in (1,\infty)$ and nonnegative $f, g \in L^1 \cap L^r(\R)$, $\|f*g
 \end{lemma}
 
 \begin{proof}
-By equimeasurability of rearrangement, $L^q$ norms are preserved for all $q \ge 1$. For any nonnegative $h \in L^{r'}(\R)$ with $\|h\|_{r'} = 1$, Riesz's three-function rearrangement inequality~\cite[Theorem~3.7]{LL2001} gives
+By equimeasurability of rearrangement, $L^q$ norms are preserved for all $q \ge 1$. For any nonnegative $h \in L^{r'}(\R)$ with $\|h\|_{r'} = 1$, Riesz's three-function rearrangement inequality~\cite[Theorem~3.7]{LL2001} (applied with $\tilde{g}(y) = g(-y)$, noting $\tilde{g}^* = g^*$) gives
 \begin{align*}
   \int_{\R} (f * g)(z)\, h(z)\, dz
   &= \iint_{\R^2} f(x)\, g(y)\, h(x+y)\, dx\, dy \\
@@ -385,7 +410,7 @@ For Theorem~\ref{thm:1d-gap}(a) ($r=2$), Lemma~\ref{lem:rearrangement} allows us
 \[
   \|f\|_1 = \|g\|_1 = 1, \qquad \|f\|_2^2 = 1, \qquad \|g\|_2^2 = s \ge 1.
 \]
-Define the unit-normalized profile $\tilde{g}(x) := s^{-1} g(s^{-1} x)$, so that $\tilde{g} = \tilde{g}^*$, $\|\tilde{g}\|_1 = \|\tilde{g}\|_2^2 = 1$, and $g(x) = s \tilde{g}(sx)$. In these coordinates, $N_2(X) = 1$, $N_2(Y) = s^{-2}$, and $N_2(X+Y) = \|f * g\|_2^{-4}$. Thus~\eqref{eq:thm2a-mult} is equivalent to proving $\|f*g\|_2^2 < R_{\mathrm{mult}}(s; c) := (c(1+s^{-2}))^{-1/2}$ with $c = 171/200$, and~\eqref{eq:thm2a-pow} is equivalent to proving $\|f*g\|_2^2 < R_{\mathrm{pow}}(s; \alpha) := (1 + s^{-2\alpha})^{-1/(2\alpha)}$ with $\alpha = 259/200$.
+Define the unit-normalized profile $\tilde{g}(x) := s^{-1} g(s^{-1} x)$, so that $\tilde{g} = \tilde{g}^*$, $\|\tilde{g}\|_1 = \|\tilde{g}\|_2^2 = 1$, and $g(x) = s \tilde{g}(sx)$. In these coordinates, $N_2(X) = 1$, $N_2(Y) = s^{-2}$, and $N_2(X+Y) = \|f * g\|_2^{-4}$. Thus~\eqref{eq:thm2a-mult} is equivalent to proving $\|f*g\|_2^2 \le R_{\mathrm{mult}}(s; c) := (c(1+s^{-2}))^{-1/2}$ with $c = 171/200$, and~\eqref{eq:thm2a-pow} is equivalent to proving $\|f*g\|_2^2 \le R_{\mathrm{pow}}(s; \alpha) := (1 + s^{-2\alpha})^{-1/(2\alpha)}$ with $\alpha = 259/200$.
 
 \subsection{Quantitative H\"older-Deficit Stability Lemma}
 
@@ -410,11 +435,11 @@ For every probability density $h \ge 0$ on $\R$ with $\|h\|_1 = \|h\|_2 = 1$, se
 \end{lemma}
 
 \begin{proof}
-Since $\|h\|_1 = \|h\|_2^2 = 1$, integrating $\Phi_p(h)$ yields $\int \Phi_p(h) = (2-p) + (p-1) - \|h\|_p^p = \varepsilon$. Observe that $\Phi_p(1) = \Phi_p'(1) = 0$ and $\Phi_p'''(u) = p(p-1)(2-p)u^{p-3} > 0$ for all $u > 0$. By Taylor's theorem with integral remainder around $1$, for every $x > 0$ we have
+Since $\|h\|_1 = \|h\|_2^2 = 1$, integrating $\Phi_p(h)$ yields $\int \Phi_p(h) = (2-p) + (p-1) - \|h\|_p^p = \varepsilon$. Observe that $\Phi_p(1) = \Phi_p'(1) = 0$ and $\Phi_p'''(y) = p(p-1)(2-p)y^{p-3} > 0$ for all $y > 0$. By Taylor's theorem with integral remainder around $1$, for every $x > 0$,
 \[
-  Q_p(x) := \frac{\Phi_p(x)}{(x-1)^2} = \int_0^1 (1-s)\, \Phi_p''\bigl(1 + s(x-1)\bigr)\, ds.
+  Q_p(x) := \frac{\Phi_p(x)}{(x-1)^2} = \int_0^1 (1-\theta)\, \Phi_p''\bigl(1 + \theta(x-1)\bigr)\, d\theta.
 \]
-Since $\Phi_p''$ is strictly increasing on $(0,\infty)$, $s(x-1)$ is increasing in $x$ for every $s \in (0,1)$, and $1-s > 0$, the quotient $Q_p(x)$ is strictly increasing on $(0,\infty)$. Hence for all $x \ge \tau$, $\Phi_p(x) \ge Q_p(\tau)(x-1)^2 = C_{\mathrm{in}}(p,\tau)^{-1}(x-1)^2$.
+Since $\Phi_p''$ is strictly increasing on $(0,\infty)$, $\theta(x-1)$ is increasing in $x$ for every $\theta \in (0,1)$, and $1-\theta > 0$, the quotient $Q_p(x)$ is strictly increasing on $(0,\infty)$. Hence for all $x \ge \tau$, $\Phi_p(x) \ge Q_p(\tau)(x-1)^2 = C_{\mathrm{in}}(p,\tau)^{-1}(x-1)^2$.
 
 On the complement $x \in (0, \tau]$, set $\psi_p(x) := \Phi_p(x)/x = (2-p) + (p-1)x - x^{p-1}$. Then $\psi_p'(x) = (p-1)(1 - x^{p-2}) < 0$ for all $x \in (0,1)$ since $p-2 < 0$. Thus $\psi_p$ is strictly decreasing on $(0,1)$, giving $\Phi_p(x) \ge \psi_p(\tau) x = m_\eta(p,\tau) x$ on $[0,\tau]$. Integrating both bounds over $A$ and $A^c$ establishes the first inequality in~\eqref{eq:holder-stab}. Finally, $0 \le h < \tau$ on $A^c$ implies $\delta_{\mathrm{out}}^2 = \int_{A^c} h^2 \le \tau \int_{A^c} h = \tau \eta$.
 \end{proof}
@@ -425,20 +450,18 @@ Let $h = h^*$ be even and non-increasing on $[0,\infty)$ with $\|h\|_1 = \|h\|_2
 \begin{equation}\label{eq:level-ident}
   v = 1 + \delta^2 - 2\eta,
   \qquad
-  \alpha := \frac{1}{v}\int_A h = \frac{1-\eta}{v},
+  \gamma := \frac{1}{v}\int_A h = \frac{1-\eta}{v},
   \qquad
-  c := \alpha - 1 = \frac{\eta - \delta^2}{v}.
+  \zeta := \gamma - 1 = \frac{\eta - \delta^2}{v}.
 \end{equation}
-Decompose $h = \alpha \one_A + w$ with $w = h_0 + h_{\mathrm{out}}$, where $h_0 := (h - \alpha)\one_A$ satisfies $\int_A h_0 = 0$ and $h_{\mathrm{out}} := h \one_{A^c} \ge 0$ satisfies $\|h_{\mathrm{out}}\|_1 = \eta$. By orthogonality of $h_0$ to constants on $A$,
+Decompose $h = \gamma \one_A + \xi$ with $\xi = h_0 + h_{\mathrm{out}}$, where $h_0 := (h - \gamma)\one_A$ satisfies $\int_A h_0 = 0$ and $h_{\mathrm{out}} := h \one_{A^c} \ge 0$ satisfies $\|h_{\mathrm{out}}\|_1 = \eta$. By orthogonality of $h_0$ to constants on $A$,
 \begin{equation}\label{eq:orth-norms}
-  \|h_0\|_2^2 = \delta_{\mathrm{in}}^2 - c^2 v,
+  \|h_0\|_2^2 = \delta_{\mathrm{in}}^2 - \zeta^2 v,
   \qquad
-  \|w\|_2^2 = \delta^2 - c^2 v,
+  \|\xi\|_2^2 = \delta^2 - \zeta^2 v,
   \qquad
-  \|w\|_1 \le \sqrt{v}\,\|h_0\|_2 + \eta.
+  \|\xi\|_1 \le \sqrt{v}\,\|h_0\|_2 + \eta.
 \end{equation}
-
-The decisive spectral gain over naive Young bounds on the first-order perturbation terms $u_1 * h_{2,0}$ and $u_2 * h_{1,0}$ comes from the following antiderivative Poincar\'e bound.
 
 \begin{lemma}[Antiderivative Dirichlet and Poincar\'e lemma]\label{lem:poincare}
 Let $a, b > 0$, $u := \one_{[-a,a]}$, and let $h \in L^2([-b,b])$ be an even function with $\int_{-b}^b h = 0$, extended by zero outside $[-b,b]$.
@@ -452,95 +475,120 @@ Let $a, b > 0$, $u := \one_{[-a,a]}$, and let $h \in L^2([-b,b])$ be an even fun
 \end{lemma}
 
 \begin{proof}
-Define the antiderivative $H(x) := \int_{-b}^x h(t)\,dt$ for $x \in [-b,b]$ and $H(x) := 0$ for $|x| > b$. Since $h$ is even and $\int_{-b}^b h = 0$, we have $H(-b) = H(0) = H(b) = 0$, $H$ is odd, and $(u * h)(x) = H(x+a) - H(x-a)$ for all $x \in \R$. Applying the sharp 1D Dirichlet Poincar\'e inequality $\int_0^b H^2 \le \frac{b^2}{\pi^2} \int_0^b (H')^2$ on both $[-b,0]$ and $[0,b]$ gives $\|H\|_2^2 \le \frac{b^2}{\pi^2}\|h\|_2^2$.
+Define $H(x) := \int_{-b}^x h(t)\,dt$ for $x \in [-b,b]$ and $H(x) := 0$ for $|x| > b$. Since $h$ is even and $\int_{-b}^b h = 0$, we have $H(-b) = H(0) = H(b) = 0$, $H$ is odd, and $(u * h)(x) = H(x+a) - H(x-a)$ for all $x \in \R$. Applying the sharp 1D Dirichlet Poincar\'e inequality $\int_0^b H^2 \le \frac{b^2}{\pi^2} \int_0^b (H')^2$ on both $[-b,0]$ and $[0,b]$ gives $\|H\|_2^2 \le \frac{b^2}{\pi^2}\|h\|_2^2$.
 
 When $a \ge b$, the supports $[-a-b, -a+b]$ and $[a-b, a+b]$ of $H(\cdot+a)$ and $H(\cdot-a)$ intersect in at most one point, so $\|u * h\|_2^2 = 2\|H\|_2^2 \le \frac{2b^2}{\pi^2}\|h\|_2^2$.
 
 When $a < b$, the triangle inequality gives $\|u*h\|_2 \le 2\|H\|_2 \le \frac{2b}{\pi}\|h\|_2$, while Young's inequality gives $\|u*h\|_2 \le \|u\|_1 \|h\|_2 = 2a\|h\|_2$. If $b/2 \le a < b$, the overlap of the two supports is $[a-b, b-a]$, on which $x+a \in [2a-b, b] \subset [0,b]$ and $x-a \in [-b, b-2a] \subset [-b,0]$. By Cauchy and Schwarz and oddness of $H$,
 \[
   \|u * h\|_2^2 = 2\|H\|_2^2 - 2\int_{a-b}^{b-a} H(x+a) H(x-a)\,dx
-  \le 2\|H\|_2^2 + 2\int_{2a-b}^b H(s)^2\,ds.
+  \le 2\|H\|_2^2 + 2\int_{2a-b}^b H(y)^2\,dy.
 \]
 On the interval $[2a-b, b]$ of length $L := 2(b-a)$ we have $H(b) = 0$. By the sharp single-endpoint Dirichlet and Neumann Poincar\'e inequality $\int_0^L F^2 \le \frac{4L^2}{\pi^2}\int_0^L (F')^2$ and evenness of $h$,
 \[
-  2\int_{2a-b}^b H(s)^2\,ds \le 2 \cdot \frac{4 L^2}{\pi^2} \int_{2a-b}^b h(s)^2\,ds
+  2\int_{2a-b}^b H(y)^2\,dy \le 2 \cdot \frac{4 L^2}{\pi^2} \int_{2a-b}^b h(y)^2\,dy
   \le \frac{8 L^2}{\pi^2} \cdot \frac{1}{2}\|h\|_2^2 = \frac{16(b-a)^2}{\pi^2}\|h\|_2^2,
 \]
 yielding~\eqref{eq:poincare-overlap}.
 \end{proof}
 
-Notice that in terms of the full interval widths $v_1 = 2a$ and $v_2 = 2b$, Lemma~\ref{lem:poincare} yields $\|u_1 * h_{2,0}\|_2 \le \frac{v_2}{\sqrt{2}\pi}\|h_{2,0}\|_2$ for $v_1 \ge v_2$, and $\|u_2 * h_{1,0}\|_2^2 \le \bigl(\frac{v_1^2}{2\pi^2} + \frac{4(v_1-v_2)^2}{\pi^2}\bigr)\|h_{1,0}\|_2^2$ for $v_1/2 \le v_2 \le v_1$.
-
-\subsection{Convolution Expansion, Oscillation Norms, and Tail Regimes}
-
-Apply the level-set decomposition~\eqref{eq:level-ident} to $f$ (width $v_1$, parameters $\eta_1, \delta_1, \alpha_1$) and to $\tilde{g}$ (width $\tilde{v}_2$, parameters $\eta_2, \delta_2, \alpha_2$), and rescale $\tilde{g}$ back to $g(x) = s \tilde{g}(sx)$, so $g = (\alpha_2 s) u_2 + w_2$ with $u_2 = \one_{[-v_2/2, v_2/2]}$, $v_2 := \tilde{v}_2 / s$, $\|h_{2,0}\|_2 = \sqrt{s}\|\tilde{h}_{2,0}\|_2$, $\|w_2\|_2 = \sqrt{s}\|\tilde{w}_2\|_2$, $\|w_2\|_1 = \|\tilde{w}_2\|_1$, and $\|h_{2,\mathrm{out}}\|_1 = \eta_2$. Writing $f * g = A + B + C$ with
-\[
-  A := \alpha_1(\alpha_2 s)(u_1 * u_2),
-  \qquad
-  B := \alpha_1(u_1 * w_2) + (\alpha_2 s)(w_1 * u_2),
-  \qquad
-  C := w_1 * w_2,
-\]
-we expand $\|f*g\|_2^2 = \|A\|_2^2 + 2\langle A, B\rangle + \|B\|_2^2 + 2\langle A, C\rangle + 2\langle B, C\rangle + \|C\|_2^2$. Since $u_1, u_2, w_1, w_2$ are all even real functions, their Fourier transforms are real, so Plancherel's theorem yields the exact cross-term identity
-\[
-  \langle u_1 * u_2,\; w_1 * w_2 \rangle = \langle u_1 * w_2,\; w_1 * u_2 \rangle \le \|u_1 * w_2\|_2 \, \|w_1 * u_2\|_2,
-\]
-which transfers the full double Poincar\'e factor to $2\langle A, C\rangle$.
-
-For the zeroth-order term $T_0 := \|A\|_2^2$, letting $V := \max(v_1, v_2)$ and $v := \min(v_1, v_2)$, direct integration of the trapezoidal convolution $u_1 * u_2$ gives $\|u_1 * u_2\|_2^2 = v^2(3V - v)/3$, whence
-\begin{equation}\label{eq:t0}
-  T_0 = (1-\eta_1)^2 (1-\eta_2)^2 \, \frac{3V - v}{3V^2}.
+In terms of the full interval widths $V = 2b \ge v = 2a > 0$, define the Poincar\'e dispatch factor
+\begin{equation}\label{eq:lambda-dispatch}
+  \Lambda(V, v) := \begin{cases}
+    \min\!\left(\dfrac{V}{\pi},\; \sqrt{\dfrac{V^2}{2\pi^2} + \dfrac{4(V-v)^2}{\pi^2}}\right), & \text{if } v \ge V/2, \\[10pt]
+    \min\!\left(\dfrac{V}{\pi},\; v\right), & \text{if } v < V/2.
+  \end{cases}
 \end{equation}
-For the first-order term $T_1 := 2\langle A, B\rangle = 2\alpha_1(\alpha_2 s)\bigl[\alpha_1\langle W_2, w_2\rangle + (\alpha_2 s)\langle W_1, w_1\rangle\bigr]$ with $W_2 := u_1 * u_1 * u_2$ and $W_1 := u_2 * u_2 * u_1$, each triple convolution $W_i$ is symmetric decreasing on $\R$ (as a convolution of symmetric log-concave functions). Since $h_{i,0}$ has zero mean on $[-v_i/2, v_i/2]$ and $h_{i,\mathrm{out}} \ge 0$ is supported on $\{|x| \ge v_i/2\}$,
+Then Lemma~\ref{lem:poincare} yields $\|u_1 * h_{2,0}\|_2 \le \frac{v_2}{\sqrt{2}\pi}\|h_{2,0}\|_2$ and $\|u_2 * h_{1,0}\|_2 \le \Lambda(v_1, v_2)\|h_{1,0}\|_2$ whenever $v_1 \ge v_2$, and symmetrically with indices $1$ and $2$ interchanged whenever $v_2 \ge v_1$.
+
+\subsection{Explicit Certified Upper-Bound Functional and Tail Regimes}
+
+Apply the level-set decomposition~\eqref{eq:level-ident} to $f$ (width $v_1$, parameters $\eta_1, \delta_1, \gamma_1, \zeta_1$, perturbation $\xi_1 = h_{1,0} + h_{1,\mathrm{out}}$) and to $\tilde{g}$ (width $\tilde{v}_2$, parameters $\eta_2, \delta_2, \gamma_2, \zeta_2$, perturbation $\tilde{\xi}_2 = \tilde{h}_{2,0} + \tilde{h}_{2,\mathrm{out}}$). Rescaling $\tilde{g}$ back to $g(x) = s \tilde{g}(sx)$ gives $g = (\gamma_2 s) u_2 + \xi_2$ with $u_2 = \one_{[-v_2/2, v_2/2]}$, $v_2 := \tilde{v}_2 / s$, $\|h_{2,0}\|_2 = \sqrt{s}\|\tilde{h}_{2,0}\|_2$, $\|\xi_2\|_2 = \sqrt{s}\|\tilde{\xi}_2\|_2$, $\|\xi_2\|_1 = \|\tilde{\xi}_2\|_1$, and $\|h_{2,\mathrm{out}}\|_1 = \eta_2$. Writing $f * g = A + B + C$ with
 \[
-  \langle W_i, w_i \rangle \le \Osc_i \, \|h_{i,0}\|_2 + W_i(v_i/2)\, \eta_i,
+  A := \gamma_1(\gamma_2 s)(u_1 * u_2),
   \qquad
-  \Osc_i := \left\|W_i - \frac{1}{v_i}\int_{-v_i/2}^{v_i/2} W_i\right\|_{L^2([-v_i/2, v_i/2])}.
+  B := \gamma_1(u_1 * \xi_2) + (\gamma_2 s)(\xi_1 * u_2),
+  \qquad
+  C := \xi_1 * \xi_2,
 \]
-Direct piecewise-polynomial integration (verified symbolically in our companion software and Lean formalization) yields, in the case $v_1 \ge v_2$ ($V = v_1$, $v = v_2$):
-\begin{itemize}
-  \item $W_2(x) = Vv - v^2/4 - x^2$ on $[-v/2, v/2]$, giving $\Osc_2^2 = v^5/180$ and $W_2(v/2) = Vv - v^2/2$.
-  \item $W_1(V/2) = \int_0^v (v-z)\,dz = v^2/2$, and with $u := v/V \in (0,1]$ and $z := 1-u$,
-  \[
-    \Osc_1^2 = \begin{cases}
-      \dfrac{V^5}{180}\bigl(1 - z^3(20 - 30z - 6z^2 + 20z^3)\bigr), & \text{if } \frac{1}{2} \le u \le 1, \\[8pt]
-      \dfrac{v^5(9V - 10v)}{90 V}, & \text{if } 0 < u \le \frac{1}{2}.
-    \end{cases}
-  \]
-\end{itemize}
-The case $v_2 \ge v_1$ is identical with the roles of indices $1$ and $2$ interchanged. Finally, for the residual term $\|C\|_2 = \|w_1 * w_2\|_2$, the sharp Beckner and Young inequality with $p = q = 4/3$ and H\"older interpolation $\|w_i\|_{4/3} \le \|w_i\|_1^{1/2} \|w_i\|_2^{1/2}$ give
+we expand
 \[
-  \|C\|_2 \le \frac{2}{3^{3/4}} \sqrt{\|w_1\|_1 \|w_1\|_2 \|w_2\|_1 \|w_2\|_2}.
+  \|f*g\|_2^2 = \|A\|_2^2 + 2\langle A, B\rangle + \|B\|_2^2 + 2\langle A, C\rangle + 2\langle B, C\rangle + \|C\|_2^2.
+\]
+Since $u_1, u_2, \xi_1, \xi_2$ are all even real functions, their Fourier transforms are real, so Plancherel's theorem yields the exact cross-term identity
+\[
+  \langle u_1 * u_2,\; \xi_1 * \xi_2 \rangle = \langle u_1 * \xi_2,\; \xi_1 * u_2 \rangle \le \|u_1 * \xi_2\|_2 \, \|\xi_1 * u_2\|_2.
 \]
 
-\paragraph{Elimination of interval wrapping in $T_0$ and $\alpha_i$.}
-For any $d \ge 0$ and $\eta \in [0, (1+d)/2)$ with $\eta < 1$, define $q(\eta, d) := (1-\eta)^2/(1+d-2\eta)$ and $r(\eta, d) := (1-\eta)/(1+d-2\eta)$. Both functions are strictly decreasing in $d$. Moreover,
-\[
-  \frac{\partial q}{\partial \eta} = \frac{2(1-\eta)(\eta - d)}{(1+d-2\eta)^2},
+\begin{proposition}[Explicit upper-bound functional]\label{prop:upper-functional}
+Set $V := \max(v_1, v_2)$ and $v := \min(v_1, v_2)$, and define $W_2 := u_1 * u_1 * u_2$ and $W_1 := u_2 * u_2 * u_1$. For $v_1 \ge v_2$ ($V = v_1$, $v = v_2$), define:
+\begin{align*}
+  \Osc_2 &:= \frac{v^{5/2}}{6\sqrt{5}},
   \qquad
-  \frac{\partial r}{\partial \eta} = \frac{1 - d}{(1+d-2\eta)^2}.
+  S_2 := V v - \frac{v^2}{2},
+  \qquad
+  S_1 := \frac{v^2}{2}, \\
+  \Osc_1^2 &:= \begin{cases}
+    \dfrac{V^5}{180}\bigl(1 - z^3(20 - 30z - 6z^2 + 20z^3)\bigr), & \text{if } \frac{1}{2} \le \frac{v}{V} \le 1,\; z := 1 - \frac{v}{V}, \\[8pt]
+    \dfrac{v^5(9V - 10v)}{90 V}, & \text{if } 0 < \frac{v}{V} \le \frac{1}{2},
+  \end{cases} \\
+  M_{12} &:= \frac{v}{\sqrt{2}\pi}\|h_{2,0}\|_2 + \sqrt{V}\,\eta_2,
+  \qquad
+  M_{21} := \Lambda(V, v)\|h_{1,0}\|_2 + \sqrt{v}\,\eta_1,
+\end{align*}
+and for $v_2 \ge v_1$ ($V = v_2$, $v = v_1$), define $(\Osc_1, S_1, \Osc_2, S_2, M_{21}, M_{12})$ by swapping indices $1$ and $2$ in the formulas above. Set
+\begin{align*}
+  T_0 &:= (1-\eta_1)^2(1-\eta_2)^2 \frac{3V - v}{3V^2}, \\
+  \overline{T}_1 &:= 2\gamma_1(\gamma_2 s)\Bigl[\gamma_1\bigl(\Osc_2\|h_{2,0}\|_2 + S_2 \eta_2\bigr) + (\gamma_2 s)\bigl(\Osc_1\|h_{1,0}\|_2 + S_1 \eta_1\bigr)\Bigr], \\
+  \overline{B} &:= \gamma_1 M_{12} + (\gamma_2 s) M_{21},
+  \qquad
+  \overline{T}_2 := \overline{B}^2 + 2\gamma_1(\gamma_2 s) M_{12} M_{21}, \\
+  \overline{C} &:= \frac{2}{3^{3/4}}\sqrt{\|\xi_1\|_1 \|\xi_1\|_2 \|\xi_2\|_1 \|\xi_2\|_2}.
+\end{align*}
+Then $\|f * g\|_2^2 \le \mathcal{B} := T_0 + \overline{T}_1 + \overline{T}_2 + 2\overline{B}\,\overline{C} + \overline{C}^2$.
+\end{proposition}
+
+\begin{proof}
+Direct integration of the trapezoidal convolution $u_1 * u_2$ gives $\|u_1 * u_2\|_2^2 = v^2(3V-v)/3$, so $\|A\|_2^2 = \gamma_1^2(\gamma_2 s)^2 v^2(3V-v)/3 = T_0$. For $2\langle A, B\rangle = 2\gamma_1(\gamma_2 s)[\gamma_1\langle W_2, \xi_2\rangle + (\gamma_2 s)\langle W_1, \xi_1\rangle]$, each $W_i$ is symmetric decreasing on $\R$ (as a convolution of symmetric log-concave indicators), $h_{i,0}$ has zero mean on $[-v_i/2, v_i/2]$, and $h_{i,\mathrm{out}} \ge 0$ is supported on $\{|x| \ge v_i/2\}$, so $\langle W_i, \xi_i\rangle \le \|W_i - \bar{W}_i\|_{L^2([-v_i/2, v_i/2])}\|h_{i,0}\|_2 + W_i(v_i/2)\eta_i$. In the case $v_1 \ge v_2$, direct piecewise-polynomial integration gives $W_2(x) = Vv - v^2/4 - x^2$ on $[-v/2, v/2]$ (hence $\Osc_2^2 = v^5/180$ and $W_2(v/2) = Vv - v^2/2 = S_2$), $W_1(V/2) = \int_0^v (v-z)\,dz = v^2/2 = S_1$, and the stated two-branch formula for $\Osc_1^2$; thus $2\langle A, B\rangle \le \overline{T}_1$.
+
+For the outer-mass convolutions, Young's inequality $\|u_i * h_{j,\mathrm{out}}\|_2 \le \|u_i\|_2 \|h_{j,\mathrm{out}}\|_1 = \sqrt{v_i}\,\eta_j$ combined with Lemma~\ref{lem:poincare} and the triangle inequality gives $\|u_1 * \xi_2\|_2 \le M_{12}$ and $\|\xi_1 * u_2\|_2 \le M_{21}$. Hence $\|B\|_2 \le \overline{B}$ and, by the Plancherel cross-term identity, $\|B\|_2^2 + 2\langle A, C\rangle \le \overline{T}_2$. For $\|C\|_2 = \|\xi_1 * \xi_2\|_2$, the sharp Beckner and Young inequality with $p = q = 4/3$ ($C_{4/3}^2 = 2/3^{3/4}$) and H\"older interpolation $\|\xi_i\|_{4/3} \le \|\xi_i\|_1^{1/2}\|\xi_i\|_2^{1/2}$ give $\|C\|_2 \le \overline{C}$. Finally $2\langle B, C\rangle + \|C\|_2^2 \le 2\overline{B}\,\overline{C} + \overline{C}^2$.
+\end{proof}
+
+\paragraph{Elimination of interval wrapping in $T_0$ and $\gamma_i$.}
+For $\Delta \ge 0$ and $\eta \in [0, \min(1, (1+\Delta)/2))$, define $\mathcal{Q}(\eta, \Delta) := (1-\eta)^2/(1+\Delta-2\eta)$ and $\mathcal{R}(\eta, \Delta) := (1-\eta)/(1+\Delta-2\eta)$. Both are strictly decreasing in $\Delta$, and
+\[
+  \frac{\partial \mathcal{Q}}{\partial \eta} = \frac{2(1-\eta)(\eta - \Delta)}{(1+\Delta-2\eta)^2},
+  \qquad
+  \frac{\partial \mathcal{R}}{\partial \eta} = \frac{1 - \Delta}{(1+\Delta-2\eta)^2}.
 \]
-Thus for fixed $d$, $q(\cdot, d)$ is unimodal with a unique minimum at $\eta = d$ (so its maximum on $[\eta_L, \eta_R]$ is attained at an endpoint), while $r(\cdot, d)$ is monotone on $[\eta_L, \eta_R]$ (so both its maximum and minimum are attained at endpoints). Using $T_0 = (1-\eta_2)^2\bigl(q(\eta_1,\delta_1^2) - \frac{v_2}{3} r(\eta_1,\delta_1^2)^2\bigr)$ when $v_1 \ge v_2$ (and symmetrically when $v_2 \ge v_1$) eliminates first-order interval wrapping in $\eta_i$.
+Thus for fixed $\Delta$, $\mathcal{Q}(\cdot, \Delta)$ is unimodal with a unique minimum at $\eta = \Delta$ (so its maximum on $[\eta_L, \eta_R]$ is attained at an endpoint), while $\mathcal{R}(\cdot, \Delta)$ is monotone on $[\eta_L, \eta_R]$ (so both its maximum and minimum are attained at endpoints). Using
+\[
+  T_0 = \begin{cases}
+    (1-\eta_2)^2\bigl(\mathcal{Q}(\eta_1, \delta_1^2) - \frac{v_2}{3}\mathcal{R}(\eta_1, \delta_1^2)^2\bigr), & v_1 \ge v_2, \\[4pt]
+    (1-\eta_1)^2\bigl(s\mathcal{Q}(\eta_2, \delta_2^2) - \frac{s^2 v_1}{3}\mathcal{R}(\eta_2, \delta_2^2)^2\bigr), & v_2 \ge v_1,
+  \end{cases}
+\]
+and $\gamma_i = \mathcal{R}(\eta_i, \delta_i^2)$ eliminates first-order interval wrapping in $\eta_i$.
 
 \paragraph{Tail regimes ($s \ge 3/2$ for~\eqref{eq:thm2a-mult} and $s \ge 2$ for~\eqref{eq:thm2a-pow}).}
-For any $t \in (0,1)$, setting $p = 2/(2-t)$ and $q = 2/(1+t)$ in the sharp Young and H\"older bound gives $\|f*g\|_2^4 \le C_p^4 C_q^4 s^{2(1-t)}$, where $C_r^2 = r^{1/r}/(r')^{1/r'}$. With $w_1 := s^2/(1+s^2) \in [1/2, 1)$ and $w_2 = 1-w_1$, this reads
+For any $t \in (0,1)$, setting $p = 2/(2-t)$ and $q = 2/(1+t)$ in the sharp Young and H\"older bound gives $\|f*g\|_2^4 \le C_p^4 C_q^4 s^{2(1-t)}$. With $w_1 := s^2/(1+s^2) \in [1/2, 1)$, this reads
 \[
   \frac{N_2(X+Y)}{N_2(X)+N_2(Y)} \ge F_{\mathrm{RS}}(t; w_1) := \frac{w_1^t (1-w_1)^{1-t}}{C_p^4 C_q^4}.
 \]
-At the unique maximizer $t^*(w_1) \in [1/2, 1)$, the KKT equation is $\frac{w_1}{1-w_1} = \frac{t^*}{1-t^*}\cdot\frac{2-t^*}{1+t^*}$. Since $2 - t^* < 1 + t^*$ for every $t^* \in (1/2, 1)$, we have $t^*(w_1) > w_1$, so by the envelope theorem
+At the maximizer $t^*(w_1) \in (0, 1)$, the KKT equation is $\frac{w_1}{1-w_1} = \frac{t^*}{1-t^*}\cdot\frac{2-t^*}{1+t^*}$. Because $t \mapsto \frac{t(2-t)}{(1-t)(1+t)}$ takes value $1$ at $t = 1/2$ and is strictly $< 1$ on $(0, 1/2)$ (as $t/(1-t) < 1$ and $t(2-t) < (1-t)(1+t) \iff 2t < 1$), any $w_1 \in (1/2, 1)$ satisfies $t^*(w_1) > 1/2$. On $(1/2, 1)$ we have $2 - t^* < 1 + t^*$, so $\frac{w_1}{1-w_1} < \frac{t^*}{1-t^*}$ and hence $t^*(w_1) > w_1$. By the envelope theorem,
 \[
   \frac{d}{dw_1} \log F_{\mathrm{RS}}\bigl(t^*(w_1); w_1\bigr) = \frac{t^*(w_1) - w_1}{w_1(1-w_1)} > 0
   \qquad \text{for all } w_1 \in (1/2, 1).
 \]
-Hence $s \mapsto F_{\mathrm{RS}}(t^*(w_1(s)); w_1(s))$ is strictly increasing on $[1,\infty)$. At $s = 3/2$ ($w_1 = 9/13$), choosing $t = 3/4$ already gives $F_{\mathrm{RS}}(3/4; 9/13) > 0.872 > 171/200$, proving~\eqref{eq:thm2a-mult} for all $s \ge 3/2$.
+Hence $s \mapsto F_{\mathrm{RS}}(t^*(w_1(s)); w_1(s))$ is strictly increasing on $[1,\infty)$. At $s = 3/2$ ($w_1 = 9/13$), choosing $t = 3/4$ gives $F_{\mathrm{RS}}(3/4; 9/13) \approx 0.87271 > 171/200$, proving~\eqref{eq:thm2a-mult} for all $s \ge 3/2$.
 
-For the power inequality~\eqref{eq:thm2a-pow} at $\alpha = 259/200$ and $s \ge 2$, let $\epsilon := 1 - w_1 = (1+s^2)^{-1} \in (0, 1/5]$ and choose the explicit exponent $t = 1 - \epsilon/2$ (so $1/p = 1/2 + \epsilon/4$ and $1/q = 1 - \epsilon/4$). The logarithmic margin $\Psi_\alpha(\epsilon) := \alpha \log F_{\mathrm{RS}}(1-\epsilon/2; 1-\epsilon) - \log((1-\epsilon)^\alpha + \epsilon^\alpha)$ undergoes an exact cancellation of both $\log\epsilon$ and $\alpha\log(1-\epsilon)$:
+For the power inequality~\eqref{eq:thm2a-pow} at $\alpha = 259/200$ and $s \ge 2$, let $\epsilon := 1 - w_1 = (1+s^2)^{-1} \in (0, 1/5]$ and choose $t = 1 - \epsilon/2$ (so $1/p = 1/2 + \epsilon/4$ and $1/q = 1 - \epsilon/4$). The logarithmic margin $\Psi_\alpha(\epsilon) := \alpha \log F_{\mathrm{RS}}(1-\epsilon/2; 1-\epsilon) - \log((1-\epsilon)^\alpha + \epsilon^\alpha)$ undergoes an exact cancellation of $\log\epsilon$ and $\alpha\log(1-\epsilon)$:
 \begin{align*}
   \Psi_\alpha(\epsilon) &= \alpha\biggl[-\frac{\epsilon}{2}\log(1-\epsilon) + \epsilon\log 2 + 2\Bigl(1-\frac{\epsilon}{4}\Bigr)\log\Bigl(1-\frac{\epsilon}{4}\Bigr) \\
   &\qquad\quad + 2\Bigl(\frac{1}{2}+\frac{\epsilon}{4}\Bigr)\log\Bigl(\frac{1}{2}+\frac{\epsilon}{4}\Bigr) - 2\Bigl(\frac{1}{2}-\frac{\epsilon}{4}\Bigr)\log\Bigl(\frac{1}{2}-\frac{\epsilon}{4}\Bigr)\biggr]
   - \log\!\left(1 + \Bigl(\frac{\epsilon}{1-\epsilon}\Bigr)^\alpha\right).
 \end{align*}
-Using the elementary inequalities $-\log(1-\epsilon) \ge \epsilon$, $(1-x)\log(1-x) \ge -x$, $\log(1+u) \le u$, and the alternating series bound for $y = \epsilon/2 \in (0, 1/10]$,
+Using $-\log(1-\epsilon) \ge \epsilon$, $(1-x)\log(1-x) \ge -x$, $\log(1+y) \le y$, and the geometric series majorant for $y = \epsilon/2 \in (0, 1/10]$,
 \begin{align*}
   2\Bigl(\frac{1}{2}+\frac{y}{2}\Bigr)\log\Bigl(\frac{1}{2}+\frac{y}{2}\Bigr)
   &- 2\Bigl(\frac{1}{2}-\frac{y}{2}\Bigr)\log\Bigl(\frac{1}{2}-\frac{y}{2}\Bigr) \\
@@ -550,38 +598,91 @@ Using the elementary inequalities $-\log(1-\epsilon) \ge \epsilon$, $(1-x)\log(1
 the $\log 2$ terms cancel identically and yield, for all $\epsilon \in (0, 1/200]$,
 \[
   \frac{\Psi_\alpha(\epsilon)}{\epsilon}
-  \ge \frac{\alpha}{2} - \frac{\alpha \epsilon^2}{24(1-\epsilon^2/4)} - \frac{\epsilon^{\alpha-1}}{(1-\epsilon)^\alpha} > 0,
+  \ge \frac{\alpha}{2} - \frac{\alpha \epsilon^2}{24(1-\epsilon^2/4)} - \frac{\epsilon^{\alpha-1}}{(1-\epsilon)^\alpha}.
 \]
-since at $\epsilon_0 = 1/200$ the right-hand side is strictly positive ($> 0.43$). On the compact intermediate tail $\epsilon \in [1/200, 1/5]$, adaptive 1D FLINT-Arb interval arithmetic certifies $\Psi_\alpha(\epsilon) > 0$ globally. This proves~\eqref{eq:thm2a-pow} for all $s \ge 2$.
+Because $\alpha > 1$, both subtracted terms are strictly increasing in $\epsilon \in (0,1)$, so the right-hand side is strictly decreasing in $\epsilon$; evaluating at $\epsilon_0 = 1/200$ gives $> 0.436 > 0$, proving $\Psi_\alpha(\epsilon) > 0$ for all $\epsilon \in (0, 1/200]$. On the compact intermediate tail $\epsilon \in [1/200, 1/5]$, adaptive 1D FLINT-Arb interval arithmetic certifies $\Psi_\alpha(\epsilon) > 0$ globally. This proves~\eqref{eq:thm2a-pow} for all $s \ge 2$.
 
 \paragraph{Compact regimes ($s \in [1, 3/2]$ and $s \in [1, 2]$) via zero-float FLINT-Arb certification.}
-Suppose toward a contradiction that $\|f*g\|_2^2 \ge R_{\mathrm{tgt}}(s)$ for some $s$ in the compact regime. Fixing a rational exponent $t \in [1/2, 1)$ on each sub-strip $[s_L, s_R]$, Young and H\"older gives $\|f\|_p^2 \|\tilde{g}\|_q^2 \ge \rho(s) := R_{\mathrm{tgt}}(s) / (C_p^2 C_q^2 s^{1-t})$. If $\rho(s) > 1$ on $[s_L, s_R]$, the strip is immediately impossible. Otherwise $\rho_{\min} \le \rho(s) \le 1$, so there exists $\theta \in [0,1]$ such that $\|f\|_p^2 \ge \rho_{\min}^\theta$ and $\|\tilde{g}\|_q^2 \ge \rho_{\min}^{1-\theta}$, giving $\varepsilon_1 \le \bar{\varepsilon}_1 := 1 - \rho_{\min}^{\theta p/2}$ and $\varepsilon_2 \le \bar{\varepsilon}_2 := 1 - \rho_{\min}^{(1-\theta)q/2}$. By Lemma~\ref{lem:holder-stab} with $\tau = 1/4$, there exist $(u_1, u_2, r_1, r_2) \in [0,1]^4$ such that
+Suppose toward a contradiction that $\|f*g\|_2^2 \ge R_{\mathrm{tgt}}(s)$ for some $s$ in the compact regime. Partition the compact $s$-range into adaptive rational strips $[s_L, s_R]$ and fix a rational exponent $t \in [1/2, 1)$ on each strip, with $p = 2/(2-t)$ and $q = 2/(1+t)$. Since both $R_{\mathrm{mult}}(\cdot; c)$ and $R_{\mathrm{pow}}(\cdot; \alpha)$ are strictly increasing in $s$, we have $R_{\mathrm{tgt}}(s) \ge R_{\mathrm{tgt}}(s_L)$ on $[s_L, s_R]$. By Young and H\"older, $\|f\|_p^2 \|\tilde{g}\|_q^2 \ge \rho(s) := R_{\mathrm{tgt}}(s)/(C_p^2 C_q^2 s^{1-t})$, where $\rho(s)$ is enclosed on $[s_L, s_R]$ via the single-occurrence expressions $(C_p^2 C_q^2 \sqrt{c}\sqrt{s^{2-2t}+s^{-2t}})^{-1}$ (multiplicative) and $(C_p^2 C_q^2 (s^{2\alpha(1-t)}+s^{-2\alpha t})^{1/(2\alpha)})^{-1}$ (power). If the interval enclosure satisfies $\rho([s_L, s_R]) > 1$, the strip is impossible. Otherwise let $\rho_{\min} \in (0,1]$ be a rigorous lower bound on $\rho([s_L, s_R])$. Then there exists $\theta \in [0,1]$ such that $\|f\|_p^2 \ge \rho_{\min}^\theta$ and $\|\tilde{g}\|_q^2 \ge \rho_{\min}^{1-\theta}$, giving $\varepsilon_1 \le \bar{\varepsilon}_1(\theta) := 1 - \rho_{\min}^{\theta p/2}$ and $\varepsilon_2 \le \bar{\varepsilon}_2(\theta) := 1 - \rho_{\min}^{(1-\theta)q/2}$. By Lemma~\ref{lem:holder-stab} with $\tau = 1/4$, there exist $(\sigma_1, \sigma_2, \rho_1, \rho_2) \in [0,1]^4$ such that
 \[
-  \eta_i = \frac{u_i \bar{\varepsilon}_i}{m_i},
+  \eta_i = \frac{\sigma_i \bar{\varepsilon}_i}{m_i},
   \qquad
-  \delta_i^2 = r_i^2 \bar{\varepsilon}_i \left(C_i(1-u_i) + \frac{\tau}{m_i} u_i\right),
+  \delta_i^2 = \rho_i^2 \bar{\varepsilon}_i \left(C_i(1-\sigma_i) + \frac{\tau}{m_i} \sigma_i\right),
   \qquad
-  \delta_{i,\mathrm{in}}^2 \le \min\bigl(\delta_i^2,\; C_i \bar{\varepsilon}_i(1-u_i)\bigr).
+  \delta_{i,\mathrm{in}}^2 \le \min\bigl(\delta_i^2,\; C_i \bar{\varepsilon}_i(1-\sigma_i)\bigr).
 \]
-Over the five-dimensional unit cube $(\theta, u_1, u_2, r_1, r_2) \in [0,1]^5$, our zero-float FLINT-Arb branch-and-bound certifier (\texttt{verify/verify\_zero\_float.py}, 35 decimal digits, AST gate $(0,0,0)$) verifies rigorously that the upper bound on $\|f*g\|_2^2$ is strictly less than $R_{\mathrm{tgt}}(s)$ on every leaf box (or prunes infeasible boxes with $\|h_{i,0}\|_2^2 < 0$). For~\eqref{eq:thm2a-mult} on $s \in [1, 3/2]$ at $c = 171/200$, certification completes in $39$ adaptive $s$-strips and $42{,}311$ leaves; for~\eqref{eq:thm2a-pow} on $s \in [1, 2]$ at $\alpha = 259/200$, certification completes in $58$ adaptive $s$-strips and $50{,}981$ leaves. This contradiction proves Theorem~\ref{thm:1d-gap}(a). \qed
+On each five-dimensional sub-box of $[0,1]^5$, all quantities in~\eqref{eq:level-ident} and~\eqref{eq:orth-norms} are enclosed in 35-digit FLINT-Arb arithmetic, with $v_2 = \tilde{v}_2/s \in [\underline{\tilde{v}_2}/s_R, \overline{\tilde{v}_2}/s_L]$, $\|h_{2,0}\|_2 \le \sqrt{s_R}\,\overline{\|\tilde{h}_{2,0}\|_2}$, $\|\xi_2\|_2 \le \sqrt{s_R}\,\overline{\|\tilde{\xi}_2\|_2}$, every positive factor of $s$ in $\overline{T}_1, \overline{B}, \overline{T}_2$ bounded by $s_R$, and the subtracted $-s^2 v_1$ in $T_0$ (when $v_2 \ge v_1$) bounded via $s_L^2 \underline{v_1}$. Boxes violating $\underline{v_1} > 1/4$, $\underline{\tilde{v}_2} > 1/4$, $\overline{\eta_1} < 1/2$, or $\overline{\eta_2} < 1/2$ are never pruned and are forced to subdivide; boxes with $\overline{\|h_{i,0}\|_2^2} < 0$ or $\overline{\|\xi_i\|_2^2} < 0$ are infeasible and pruned; otherwise both order branches $v_1 \ge v_2$ and $v_2 \ge v_1$ (whenever their interval intersections are nonempty) are evaluated via Proposition~\ref{prop:upper-functional}, taking the maximum $\overline{\mathcal{B}}$, and a box is certified if $\overline{\mathcal{B}} < \underline{R_{\mathrm{tgt}}(s_L)}$.
+
+Our zero-float FLINT-Arb certifier (\texttt{verify/\allowbreak verify\_zero\_float.py}, AST gate $(0,0,0)$) certifies~\eqref{eq:thm2a-mult} on $s \in [1, 3/2]$ at $c = 171/200$ in $39$ strips and $42{,}311$ leaves, and~\eqref{eq:thm2a-pow} on $s \in [1, 2]$ at $\alpha = 259/200$ in $58$ strips and $50{,}981$ leaves. This contradiction proves Theorem~\ref{thm:1d-gap}(a). \qed
 
 \subsection{Proof of Theorem~\ref{thm:1d-gap}(b): Universal Strict Gap for Every \texorpdfstring{$r \in (1,\infty)$}{r in (1, infinity)}}
 
-Fix $r \in (1,\infty)$ and suppose toward a contradiction that $c_r^{(2)}(1) = c_r^{(2)}$. By Lemma~\ref{lem:rearrangement} and scaling, there exist symmetric decreasing probability densities $(f_k, g_k)$ on $\R$ with $\|f_k\|_1 = \|g_k\|_1 = 1$, $\|f_k\|_r = 1$ (so $N_r(X_k) = 1$), and $N_r(Y_k) = \lambda_k \in (0,1]$ (so $\|g_k\|_r = \lambda_k^{-(r-1)/(2r)}$ and $w_1^{(k)} = 1/(1+\lambda_k) \in [1/2, 1)$) such that $N_r(X_k+Y_k)/(1+\lambda_k) \to c_r^{(2)}$.
+We first record a self-contained lemma giving strict monotonicity and unique maximality of the exponent quotient in Li~\cite{Li2018}.
 
-\emph{Step 1 (Scale localization $\lambda_k \to 1$).}
-For $n=2$ and any $r \in (1,\infty)$, the Ram and Sason KKT condition~\eqref{eq:kkt} at $w = (w_1, 1-w_1)$ gives
+\begin{lemma}[Strict monotonicity of Li's quotient]\label{lem:li-monotone}
+Fix $r \in (1,\infty)$ with $r' = r/(r-1) > 1$. For $\lambda \in (0,1)$, define the binary entropy $H(\lambda) := -\lambda\log\lambda - (1-\lambda)\log(1-\lambda)$ and
+\begin{align*}
+  A(\lambda) := r'\biggl[
+    &\left(1-\frac{1}{r'}\right)\log\left(1-\frac{1}{r'}\right)
+     - \left(1-\frac{\lambda}{r'}\right)\log\left(1-\frac{\lambda}{r'}\right) \\
+    &- \left(1-\frac{1-\lambda}{r'}\right)\log\left(1-\frac{1-\lambda}{r'}\right)
+  \biggr].
+\end{align*}
+Then the ratio $A(\lambda)/H(\lambda)$ is strictly increasing on $(0, 1/2]$, symmetric about $1/2$, tends to $0$ as $\lambda \to 0^+$, and attains its unique global maximum on $(0,1)$ at $\lambda = 1/2$, with
+\[
+  \left(1 - \frac{A(1/2)}{H(1/2)}\right)^{-1} = \alpha_{\mathrm{Li}}(r).
+\]
+\end{lemma}
+
+\begin{proof}
+Symmetry about $1/2$, $A(0) = H(0) = 0$, and $A'(1/2) = H'(1/2) = 0$ are immediate. On $(0, 1/2)$ we have
+\[
+  A'(\lambda) = \log\frac{r' - \lambda}{r' - 1 + \lambda} > 0,
+  \qquad
+  H'(\lambda) = \log\frac{1-\lambda}{\lambda} > 0,
+\]
+and
+\[
+  A''(\lambda) = \frac{1 - 2r'}{(r' - \lambda)(r' - 1 + \lambda)} < 0,
+  \qquad
+  H''(\lambda) = -\frac{1}{\lambda(1-\lambda)} < 0.
+\]
+Therefore
+\[
+  \frac{A''(\lambda)}{H''(\lambda)}
+  = (2r' - 1)\frac{\lambda(1-\lambda)}{(r'-\lambda)(r'-1+\lambda)}
+  = (2r' - 1)\left(1 + \frac{r'(r'-1)}{\lambda(1-\lambda)}\right)^{-1}.
+\]
+Because $r'(r'-1) > 0$ and $\lambda(1-\lambda)$ is strictly increasing on $(0, 1/2]$, the ratio $A''/H''$ is strictly increasing on $(0, 1/2]$. For any $\lambda \in (0, 1/2)$, since $-H'' > 0$ and $A''(y)/H''(y) > A''(\lambda)/H''(\lambda)$ for all $y \in (\lambda, 1/2)$,
+\[
+  \frac{A'(\lambda)}{H'(\lambda)}
+  = \frac{\int_\lambda^{1/2} (-A''(y))\,dy}{\int_\lambda^{1/2} (-H''(y))\,dy}
+  > \frac{A''(\lambda)}{H''(\lambda)},
+\]
+Since $H' > 0$ and $H'' < 0$, this rearranges to $(A'/H')'(\lambda) = (A''H' - A'H'')/(H')^2 > 0$, so $A'/H'$ is strictly increasing on $(0, 1/2)$. Repeating the same integral comparison on $(0, \lambda)$ using $A(0) = H(0) = 0$ and $H' > 0$ gives $A(\lambda)/H(\lambda) < A'(\lambda)/H'(\lambda)$, so $(A/H)'(\lambda) = (A'H - AH')/H^2 > 0$ strictly on $(0, 1/2)$. By L'H\^opital's rule,
+\[
+  \lim_{\lambda \to 0^+} \frac{A(\lambda)}{H(\lambda)}
+  = \lim_{\lambda \to 0^+} \frac{A'(\lambda)}{H'(\lambda)} = 0.
+\]
+Direct evaluation at $\lambda = 1/2$ yields $H(1/2) - A(1/2) = \log(2 c_r^{(2)})$, hence $(1 - A(1/2)/H(1/2))^{-1} = \log 2 / \log(2 c_r^{(2)}) = \alpha_{\mathrm{Li}}(r)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1d-gap}(b)]
+Fix $r \in (1,\infty)$ and suppose first toward a contradiction that $c_r^{(2)}(1) = c_r^{(2)}$. By Lemma~\ref{lem:rearrangement} and scaling, there exist symmetric decreasing probability densities $(f_k, g_k)$ on $\R$ with $\|f_k\|_1 = \|g_k\|_1 = 1$, $\|f_k\|_r = 1$ (so $N_r(X_k) = 1$), and $N_r(Y_k) = \theta_k \in (0,1]$ (so $\|g_k\|_r = \theta_k^{-(r-1)/(2r)}$ and $w_1^{(k)} = 1/(1+\theta_k) \in [1/2, 1)$) such that $N_r(X_k+Y_k)/(1+\theta_k) \to c_r^{(2)}$.
+
+\emph{Step 1 (Scale localization $\theta_k \to 1$).}
+For $n=2$ and any $r \in (1,\infty)$, the Ram and Sason KKT condition~\eqref{eq:kkt} at $w = (w_1, 1-w_1)$ reads
 \[
   \frac{w_1}{1-w_1} = \frac{t^*}{1-t^*} \cdot \frac{r' - t^*}{r' - 1 + t^*}.
 \]
-For every $t^* \in (1/2, 1)$, $(r' - 1 + t^*) - (r' - t^*) = 2t^* - 1 > 0$, so $w_1/(1-w_1) < t^*/(1-t^*)$ and hence $t^*(w_1) > w_1$. By the envelope theorem, $\frac{d}{dw_1} f_0(t^*(w_1); w_1) = (t^* - w_1)/(w_1(1-w_1)) > 0$ on $(1/2, 1)$, so $w_1 \mapsto c_r^{(2)}(w_1, 1-w_1)$ attains its unique minimum at $w_1 = 1/2$. Since $N_r(X_k+Y_k)/(1+\lambda_k) \ge c_r^{(2)}(w_1^{(k)}, 1-w_1^{(k)})$, we must have $w_1^{(k)} \to 1/2$, hence $\lambda_k \to 1$ and $\|g_k\|_r \to 1$.
+Because $t \mapsto \frac{t(r'-t)}{(1-t)(r'-1+t)}$ equals $1$ at $t=1/2$ and is strictly $< 1$ on $(0, 1/2)$ (as $t(r'-t) - (1-t)(r'-1+t) = (2t-1)(r'-1) < 0$), any $w_1 \in (1/2, 1)$ forces $t^*(w_1) > 1/2$. Then $(r' - 1 + t^*) - (r' - t^*) = 2t^* - 1 > 0$, so $w_1/(1-w_1) < t^*/(1-t^*)$ and hence $t^*(w_1) > w_1$. By the envelope theorem, $\frac{d}{dw_1} f_0(t^*(w_1); w_1) = (t^* - w_1)/(w_1(1-w_1)) > 0$ on $(1/2, 1)$, so $w_1 \mapsto c_r^{(2)}(w_1, 1-w_1)$ attains its unique minimum at $w_1 = 1/2$. Since $N_r(X_k+Y_k)/(1+\theta_k) \ge c_r^{(2)}(w_1^{(k)}, 1-w_1^{(k)})$, we must have $w_1^{(k)} \to 1/2$, hence $\theta_k \to 1$ and $\|g_k\|_r \to 1$.
 
 \emph{Step 2 (Strong $L^1$ convergence to $u := \one_{[-1/2, 1/2]}$).}
 Set $p := 2r/(r+1) \in (1, r)$, so $1/p + 1/p = 1 + 1/r$ and $1/p = 1/2 + 1/(2r)$. By the sharp Young inequality and H\"older interpolation,
 \[
   \|f_k * g_k\|_r \le \frac{C_p^2}{C_r} \|f_k\|_p \|g_k\|_p \le \frac{C_p^2}{C_r} \|f_k\|_r^{1/2} \|g_k\|_r^{1/2}.
 \]
-Because the outer ratio matches $c_r^{(2)}$ at $\lambda = 1$, our assumption forces $\|f_k\|_p \to 1$ and $\|\tilde{g}_k\|_p \to 1$, where $\tilde{g}_k(x) := s_k^{-1} g_k(s_k^{-1} x)$ is normalized to $\|\tilde{g}_k\|_1 = \|\tilde{g}_k\|_r = 1$ with $s_k = \lambda_k^{1/2} \to 1$. Define
+Because $(C_p^2/C_r)^{-2r'} = 2 c_r^{(2)}$, our assumption forces $\|f_k\|_p \to 1$ and $\|\tilde{g}_k\|_p \to 1$, where $\tilde{g}_k(x) := s_k^{-1} g_k(s_k^{-1} x)$ is normalized to $\|\tilde{g}_k\|_1 = \|\tilde{g}_k\|_r = 1$ with $s_k = \theta_k^{1/2} \to 1$. Define
 \[
   \Phi_{r,p}(x) := \frac{r-p}{r-1} x + \frac{p-1}{r-1} x^r - x^p \qquad (x \ge 0).
 \]
@@ -593,16 +694,16 @@ By weighted Young's inequality, $\Phi_{r,p}(x) > 0$ for all $x \in (0,\infty) \s
 \]
 Because $f_k$ is symmetric decreasing, $A_k(\delta) = [-b_k, -a_k] \cup [a_k, b_k]$ up to null sets, where $f_k \ge 1+\delta$ on $[-a_k, a_k]$. Thus $2a_k(1+\delta) \le \int_{A_k(\delta)^c} f_k \to 0$, so $a_k \to 0$ and $2b_k = |A_k(\delta)| + 2a_k \in [\frac{1-o(1)}{1+\delta}, \frac{1}{1-\delta}+o(1)]$. Sending $k \to \infty$ and then $\delta \to 0^+$ yields $\|f_k - u\|_1 \to 0$, and identically $\|\tilde{g}_k - u\|_1 \to 0$, hence $\|g_k - u\|_1 \to 0$ since $s_k \to 1$.
 
-\emph{Step 3 (Contradiction via exact uniform convolution ratio).}
+\emph{Step 3 (Contradiction via the uniform convolution ratio).}
 By Young's inequality,
 \[
   \|f_k * g_k - u * u\|_r \le \|f_k - u\|_1 \|g_k\|_r + \|u\|_r \|g_k - u\|_1 \to 0,
 \]
 so $\|f_k * g_k\|_r \to \|u * u\|_r = \bigl(2\int_0^1 (1-x)^r\,dx\bigr)^{1/r} = (2/(r+1))^{1/r}$. Therefore
 \[
-  c_r^{(2)} = \lim_{k \to \infty} \frac{N_r(X_k+Y_k)}{1 + \lambda_k} = \frac{1}{2}\left(\frac{r+1}{2}\right)^{\frac{2}{r-1}}.
+  c_r^{(2)} = \lim_{k \to \infty} \frac{N_r(X_k+Y_k)}{1 + \theta_k} = \frac{1}{2}\left(\frac{r+1}{2}\right)^{\frac{2}{r-1}}.
 \]
-On the other hand, substituting $2r' = 2r/(r-1)$ gives $c_r^{(2)} = r^{-\frac{r}{r-1}} \bigl(\frac{r+1}{2}\bigr)^{\frac{r+1}{r-1}}$, so the ratio of the two sides simplifies identically to
+On the other hand, substituting $2r' = 2r/(r-1)$ gives $c_r^{(2)} = r^{-\frac{r}{r-1}} \bigl(\frac{r+1}{2}\bigr)^{\frac{r+1}{r-1}}$, so the ratio simplifies identically to
 \[
   \frac{\frac{1}{2}\bigl(\frac{r+1}{2}\bigr)^{\frac{2}{r-1}}}{c_r^{(2)}}
   = \frac{r^{\frac{1}{r-1}}}{1 + 1/r}.
@@ -613,7 +714,24 @@ Taking logarithms and multiplying by $r-1 > 0$, strict inequality $\frac{r^{1/(r
 \]
 This contradiction proves $c_r^{(2)}(1) > c_r^{(2)}$.
 
-Finally, for the power exponent $\alpha^*(r,1) < \alpha_{\mathrm{Li}}(r)$, suppose toward a contradiction that $\alpha^*(r,1) = \alpha_{\mathrm{Li}}(r)$. By Li~\cite[Lemma~2.1 and Theorem~2.1]{Li2018}, there exist $\alpha_k \uparrow \alpha_{\mathrm{Li}}(r)$, weights $\lambda_k \in (0, 1/2]$, and symmetric decreasing densities $(f_k, g_k)$ normalized so that $\|f_k\|_1 = \|g_k\|_1 = 1$, $\|f_k\|_r = 1$, and $\|g_k\|_r = ((1-\lambda_k)/\lambda_k)^{1/(2\alpha_k r')}$, violating Li's convex-combination inequality~\cite[Eq.~(6)]{Li2018} at $\alpha_k$. Because Li's quotient $A(\lambda)/H(\lambda)$ is strictly increasing on $(0, 1/2]$ with $\lim_{\lambda \to 0^+} A(\lambda)/H(\lambda) = 0$, we must have $\lambda_k \to 1/2$, whence the Young exponents $p_1(\lambda_k), p_2(\lambda_k) \to 2r/(r+1)$ and both H\"older ratios tend to $1$. Repeating Steps~2 and~3 forces $\|f_k - u\|_1 \to 0$, $\|g_k - u\|_1 \to 0$, and the identical contradiction $\frac{1}{2}((r+1)/2)^{2/(r-1)} \le c_r^{(2)}$. Thus $\alpha^*(r, 1) < \alpha_{\mathrm{Li}}(r)$ for every $r \in (1,\infty)$. \qed
+Now suppose toward a contradiction that $\alpha^*(r,1) = \alpha_{\mathrm{Li}}(r)$. Then there exist $\alpha_k \uparrow \alpha_{\mathrm{Li}}(r)$ and independent random variables $(X_k, Y_k)$ on $\R$ with $N_r(X_k+Y_k)^{\alpha_k} < N_r(X_k)^{\alpha_k} + N_r(Y_k)^{\alpha_k}$. Set $\lambda_k := N_r(X_k)^{\alpha_k}/(N_r(X_k)^{\alpha_k} + N_r(Y_k)^{\alpha_k}) \in (0, 1)$; by swapping $X_k$ and $Y_k$ if needed, assume $\lambda_k \in (0, 1/2]$. Applying Lemma~\ref{lem:rearrangement} and a common rescaling so that $N_r(X_k) = 1$, we obtain symmetric decreasing probability densities $(f_k, g_k)$ with $\|f_k\|_1 = \|g_k\|_1 = 1$, $\|f_k\|_r = 1$, and $\|g_k\|_r = (\frac{\lambda_k}{1-\lambda_k})^{\frac{1}{2\alpha_k r'}}$ (so $N_r(Y_k)^{\alpha_k} = (1-\lambda_k)/\lambda_k$ and $N_r(X_k)^{\alpha_k} + N_r(Y_k)^{\alpha_k} = \lambda_k^{-1}$). Substituting into $N_r(X_k+Y_k)^{\alpha_k} < \lambda_k^{-1}$ yields directly (compare Li~\cite[Eq.~(6)]{Li2018})
+\[
+  \|f_k * g_k\|_r > \lambda_k^{\frac{1}{2\alpha_k r'}}
+  = \bigl(\lambda_k^{\lambda_k}(1-\lambda_k)^{1-\lambda_k}\bigr)^{\frac{1}{2\alpha_k r'}} \|f_k\|_r^{\lambda_k} \|g_k\|_r^{1-\lambda_k}
+  = \exp\!\left(-\frac{H(\lambda_k)}{2\alpha_k r'}\right) \|f_k\|_r^{\lambda_k} \|g_k\|_r^{1-\lambda_k}.
+\]
+On the other hand, setting $1/p_{1,k}' := \lambda_k / r'$ and $1/p_{2,k}' := (1-\lambda_k)/r'$, the sharp Young and H\"older inequality yields
+\[
+  \|f_k * g_k\|_r
+  \le \frac{C_{p_{1,k}} C_{p_{2,k}}}{C_r} \|f_k\|_{p_{1,k}} \|g_k\|_{p_{2,k}}
+  \le \exp\!\left(-\frac{H(\lambda_k) - A(\lambda_k)}{2 r'}\right) \|f_k\|_r^{\lambda_k} \|g_k\|_r^{1-\lambda_k}.
+\]
+Comparing the two bounds forces
+\[
+  1 - \frac{A(\lambda_k)}{H(\lambda_k)} < \frac{1}{\alpha_k} \longrightarrow \frac{1}{\alpha_{\mathrm{Li}}(r)} = 1 - \frac{A(1/2)}{H(1/2)}.
+\]
+By Lemma~\ref{lem:li-monotone}, $A(\lambda)/H(\lambda)$ is strictly increasing on $(0, 1/2]$ with limit $0$ at $0$, so we must have $\lambda_k \to 1/2$. Consequently $p_{1,k}, p_{2,k} \to 2r/(r+1)$, $\|g_k\|_r \to 1$, and both H\"older ratios $\|f_k\|_{p_{1,k}}/\|f_k\|_r^{\lambda_k} \to 1$ and $\|g_k\|_{p_{2,k}}/\|g_k\|_r^{1-\lambda_k} \to 1$. Since $\Phi_{r, p_{i,k}}$ converges uniformly on compacts and preserves strictly positive boundary ratios as $p_{i,k} \to 2r/(r+1) \in (1,r)$, repeating Steps~2 and~3 yields $\|f_k - u\|_1 \to 0$, $\|g_k - u\|_1 \to 0$, $\|f_k * g_k\|_r \to (2/(r+1))^{1/r}$, and the identical contradiction $\frac{1}{2}((r+1)/2)^{2/(r-1)} \le c_r^{(2)}$. Thus $\alpha^*(r, 1) < \alpha_{\mathrm{Li}}(r)$ for every $r \in (1,\infty)$.
+\end{proof}
 
 \section{Proof of Theorems~\ref{thm:nongaussian} and~\ref{thm:gaussian-summand}}
 
@@ -629,19 +747,25 @@ For the Epanechnikov density $f_{\mathrm{Ep}}(x) = \frac{3}{4}(1-x^2)\one_{[-1,1
 \]
 Integrating $2\int_0^2 g_{\mathrm{Ep}}(z)^2\,dz$ gives $\|f_{\mathrm{Ep}}*f_{\mathrm{Ep}}\|_2^2 = \frac{167}{385}$, whence $R = \|f_{\mathrm{Ep}}*f_{\mathrm{Ep}}\|_2^2 / \|f_{\mathrm{Ep}}\|_2^2 = \frac{167}{231}$ and
 \[
-  \frac{N_2(X+X')}{2 N_2(X)} = \frac{1}{2 R^2} = \frac{231^2}{2 \cdot 167^2} = \frac{53361}{55778} < 1.
+  \frac{N_2(X+X')}{2 N_2(X)} = \frac{1}{2 R^2} = \frac{231^2}{2 \cdot 167^2} = \frac{53361}{55778} < 1,
 \]
-For part~(b), applying the identical exact rational polynomial convolution routine in \texttt{verify/\allowbreak verify\_zero\_float.py} (pure Python \texttt{Fraction} arithmetic, confirmed independently to 50 digits by Gauss and Legendre quadrature in \texttt{verify/hp\_check.py}) to $p(x) = (1-x^2) + \frac{27}{73}(1-x^2)^2 + \frac{9}{74}(1-x^2)^3$ on $[-1,1]$ produces the exact rational ratio
+with corresponding power-EPI lower bound $\alpha^*(2,1) \ge \log 2 / \log(106722/55778) \approx 1.068274$.
+
+For part~(b), applying the identical exact rational polynomial convolution routine in \texttt{verify/\allowbreak verify\_zero\_float.py} (pure Python \texttt{Fraction} arithmetic, confirmed independently to 50 digits by numerical quadrature in \texttt{verify/hp\_check.py}) to $p(x) = (1-x^2) + \frac{27}{73}(1-x^2)^2 + \frac{9}{74}(1-x^2)^3$ on $[-1,1]$ yields the exact rational value
 \[
-  \frac{N_2(X+X')}{2 N_2(X)} = 0.954174478743\ldots < 0.954175,
+  R_6 = \frac{570989921896927167885869}{788782631073997529690133},
 \]
-and therefore $\alpha^*(2,1) \ge \log 2 / \log(2 \cdot N_2(X+X')/(2N_2(X))) = 1.07258734393\ldots > 1.072587$. \qed
+and hence
+\[
+  \frac{N_2(X+X')}{2 N_2(X)} = \frac{1}{2 R_6^2} = 0.954174478743\ldots < 0.954175,
+\]
+giving $\alpha^*(2,1) \ge \log 2 / \log(1/R_6^2) = 1.07258734393\ldots > 1.072587$. \qed
 
 \subsection{Proof of Theorem~\ref{thm:gaussian-summand}: Sharp Gaussian-Summand R\'enyi-2 EPI}
 
-By translation invariance of R\'enyi entropy we may take $\mu = 0$. Applying the invertible linear transformation $x \mapsto \Sigma^{-1/2} x$ and the affine scaling law $N_2(A X) = |\det A|^{2/d} N_2(X)$, inequality~\eqref{eq:gauss-summand} reduces to the isotropic case $Y = \sqrt{t} Z$ with $Z \sim \mathcal{N}(0, I_d)$ and $t > 0$.
+By translation invariance of R\'enyi entropy we may take $m = 0$. Applying the invertible linear transformation $x \mapsto \Sigma^{-1/2} x$ and the affine scaling law $N_2(A X) = |\det A|^{2/d} N_2(X)$, inequality~\eqref{eq:gauss-summand} reduces to the isotropic case $Y = \sqrt{t} Z$ with $Z \sim \mathcal{N}(0, I_d)$ and $t > 0$.
 
-For $Z \sim \mathcal{N}(0, I_d)$, $\|f_Z\|_2^2 = (4\pi)^{-d/2}$, so $N_2(Z) = 4\pi$ independently of $d$, and $N_2(\sqrt{t} Z) = 4\pi t$. Let $f_t := f_X * \phi_t$ be the density of $X + \sqrt{t} Z$, where $\phi_t(x) = (2\pi t)^{-d/2} e^{-|x|^2/(2t)}$ solves the heat equation $\partial_t \phi_t = \frac{1}{2}\Delta \phi_t$. For every $t > 0$, $f_t \in C^\infty \cap H^1(\R^d)$, $\|f_t\|_1 = 1$, and integration by parts yields $\frac{d}{dt}\|f_t\|_2^2 = 2\int f_t (\frac{1}{2}\Delta f_t) = -\|\nabla f_t\|_2^2$. Differentiating $N_2(X + \sqrt{t} Z) = (\|f_t\|_2^2)^{-2/d}$ gives
+For $Z \sim \mathcal{N}(0, I_d)$, $\|f_Z\|_2^2 = (4\pi)^{-d/2}$, so $N_2(Z) = 4\pi$ independently of $d$, and $N_2(\sqrt{t} Z) = 4\pi t$. Let $f_t := f_X * \phi_t$ be the density of $X + \sqrt{t} Z$, where $\phi_t(x) = (2\pi t)^{-d/2} e^{-|x|^2/(2t)}$ solves $\partial_t \phi_t = \frac{1}{2}\Delta \phi_t$. For every $t > 0$, $f_t \in C^\infty \cap H^1(\R^d)$, $\|f_t\|_1 = 1$, and integration by parts yields $\frac{d}{dt}\|f_t\|_2^2 = 2\int f_t (\frac{1}{2}\Delta f_t) = -\|\nabla f_t\|_2^2$. Differentiating $N_2(X + \sqrt{t} Z) = (\|f_t\|_2^2)^{-2/d}$ gives
 \begin{equation}\label{eq:heat-deriv}
   \frac{d}{dt} N_2(X + \sqrt{t} Z)
   = \frac{2}{d}\, \frac{\|\nabla f_t\|_2^2}{\|f_t\|_2^{2 + 4/d}}
@@ -651,45 +775,49 @@ By the sharp Nash inequality of Carlen and Loss~\cite{CL1993}, for every nonnega
 \[
   \frac{\|\nabla f\|_2^2 \, \|f\|_1^{4/d}}{\|f\|_2^{2 + 4/d}} \ge Q_d,
 \]
-with equality attained on the unit ball $B_d(0,1)$ by the radial function $f_0(x) := g(|x|) - g(1)$, where $\nu := d/2 - 1$, $w := j_{d/2, 1}$ is the first positive zero of $J_{\nu+1} = J_{d/2}$, and $g(r) := r^{-\nu} J_\nu(w r)$. We evaluate $Q_d$ in closed form directly: since $f_0 = 0$ and $\nabla f_0 = 0$ on $\partial B_d(0,1)$, $-\Delta f_0 = w^2 g$ on $B_d(0,1)$, and $J_{\nu+1}(w) = 0$ implies $\int_0^1 r^{d-1} g(r)\,dr = \int_0^1 r^{\nu+1} J_\nu(wr)\,dr = w^{-1} J_{\nu+1}(w) = 0$, so $\int_{B_d} g = 0$ identically. Because $w = j_{\nu+1,1} > j_{\nu,1}$, $g(1) = J_\nu(w) < 0$, and $f_0 \ge 0$ on $B_d(0,1)$ with:
+with equality attained on the unit ball $B_d(0,1)$ by the radial function $\varphi_d(x) := \psi(|x|) - \psi(1)$, where $\nu := d/2 - 1$, $\omega := j_{d/2, 1}$ is the first positive zero of $J_{\nu+1} = J_{d/2}$, and $\psi(\rho) := \rho^{-\nu} J_\nu(\omega \rho)$. Since $\psi'(\rho) = -\omega \rho^{-\nu} J_{\nu+1}(\omega \rho) \le 0$ on $(0,1]$, $\varphi_d \ge 0$ on $B_d(0,1)$ with $\varphi_d = 0$ and $\nabla \varphi_d = 0$ on $\partial B_d(0,1)$, and $-\Delta \varphi_d = \omega^2 \psi$ on $B_d(0,1)$. Moreover, $J_{\nu+1}(\omega) = 0$ implies $\int_0^1 \rho^{d-1} \psi(\rho)\,d\rho = \int_0^1 \rho^{\nu+1} J_\nu(\omega\rho)\,d\rho = \omega^{-1} J_{\nu+1}(\omega) = 0$, so $\int_{B_d} \psi = 0$ identically, and $\psi(1) = J_\nu(\omega) < 0$ (as $\omega = j_{\nu+1,1} > j_{\nu,1}$). Thus:
 \begin{itemize}
-  \item $\|f_0\|_1 = -g(1)|B_d| = |J_\nu(w)|\,|B_d|$;
-  \item by the Lommel integral $\int_0^1 r J_\nu(wr)^2\,dr = \frac{1}{2} J_\nu(w)^2$ (since $J_{\nu+1}(w)=0$) and $\mathrm{Area}(S^{d-1}) = d|B_d|$, we have $\int_{B_d} g^2 = \frac{d}{2} J_\nu(w)^2 |B_d|$, and orthogonality $\int_{B_d} g = 0$ gives $\|f_0\|_2^2 = (1 + d/2) J_\nu(w)^2 |B_d|$;
-  \item integration by parts gives $\|\nabla f_0\|_2^2 = \int_{B_d} f_0 (-\Delta f_0) = w^2 \int_{B_d} g^2 = \frac{d}{2} w^2 J_\nu(w)^2 |B_d|$.
+  \item $\|\varphi_d\|_1 = -\psi(1)|B_d| = |J_\nu(\omega)|\,|B_d|$;
+  \item by the Lommel integral $\int_0^1 \rho J_\nu(\omega\rho)^2\,d\rho = \frac{1}{2} J_\nu(\omega)^2$ (since $J_{\nu+1}(\omega)=0$) and $\mathrm{Area}(S^{d-1}) = d|B_d|$, we have $\int_{B_d} \psi^2 = \frac{d}{2} J_\nu(\omega)^2 |B_d|$, and orthogonality $\int_{B_d} \psi = 0$ gives $\|\varphi_d\|_2^2 = (1 + d/2) J_\nu(\omega)^2 |B_d|$;
+  \item integration by parts gives $\|\nabla \varphi_d\|_2^2 = \int_{B_d} \varphi_d (-\Delta \varphi_d) = \omega^2 \int_{B_d} \psi^2 = \frac{d}{2} \omega^2 J_\nu(\omega)^2 |B_d|$.
 \end{itemize}
-Substituting into $Q_d$, the factor $J_\nu(w)^2$ cancels completely:
+Substituting into $Q_d$, the factor $J_\nu(\omega)^2$ cancels completely:
 \[
-  Q_d = \frac{(d/2) w^2 |B_d|^{1 + 4/d}}{(1 + d/2)^{1 + 2/d} |B_d|^{1 + 2/d}}
+  Q_d = \frac{(d/2) \omega^2 |B_d|^{1 + 4/d}}{(1 + d/2)^{1 + 2/d} |B_d|^{1 + 2/d}}
       = \frac{d}{2} \cdot \frac{j_{d/2,1}^2 \, |B_d|^{2/d}}{(1 + d/2)^{1 + 2/d}}.
 \]
 Inserting this into~\eqref{eq:heat-deriv} gives $\frac{d}{dt} N_2(X + \sqrt{t} Z) \ge \frac{2}{d} Q_d = 4\pi \kappa_d$. Integrating from $0$ to $t$ (using $\lim_{t \to 0^+} \|f_t - f_X\|_2 = 0$ for $f_X \in L^1 \cap L^2(\R^d)$) yields $N_2(X + \sqrt{t} Z) \ge N_2(X) + 4\pi t \kappa_d = N_2(X) + \kappa_d N_2(\sqrt{t} Z)$.
 
-For sharpness, take $X$ with normalized density $f_0 / \|f_0\|_1 \in H^1(\R^d)$. By Plancherel's theorem, $\|f_t\|_2^2 = \int |\hat{f}_0(\xi)|^2 e^{-t|\xi|^2}\,d\xi / \|f_0\|_1^2 = \|f_X\|_2^2 - t\|\nabla f_X\|_2^2 + o(t)$ as $t \to 0^+$, so $(N_2(X + \sqrt{t} Z) - N_2(X)) / (4\pi t) \to \frac{1}{4\pi}\cdot\frac{2}{d} Q_d = \kappa_d$.
+For sharpness, take $X$ with normalized density $\varphi_d / \|\varphi_d\|_1 \in H^1(\R^d)$. By Plancherel's theorem and monotone convergence, $\|f_t\|_2^2 = \int |\hat{\varphi}_d(\xi)|^2 e^{-t|\xi|^2}\,d\xi / \|\varphi_d\|_1^2 = \|f_X\|_2^2 - t\|\nabla f_X\|_2^2 + o(t)$ as $t \to 0^+$, so $(N_2(X + \sqrt{t} Z) - N_2(X)) / (4\pi t) \to \frac{1}{4\pi}\cdot\frac{2}{d} Q_d = \kappa_d$.
 
 For the asymptotics as $d \to \infty$, Watson's bound $j_{\nu,1} = \nu + O(\nu^{1/3})$ gives $j_{d/2,1}/(d/2) \to 1$, Stirling's formula gives $|B_d|^{2/d} = \pi / \Gamma(d/2+1)^{2/d} \sim 2\pi e / d$, and $(1+d/2)^{1+2/d} \sim d/2$, whence
 \[
   \lim_{d \to \infty} \kappa_d = \lim_{d \to \infty} \frac{(d/2)^2 (2\pi e / d)}{4\pi (d/2)} = \frac{e}{4}.
 \]
-In $d = 1$, $J_{1/2}(x) = \sqrt{2/(\pi x)}\sin x$ has $j_{1/2,1} = \pi$ and $|B_1| = 2$, so $\kappa_1 = \frac{\pi^2 \cdot 4}{4\pi \cdot (3/2)^3} = \frac{8\pi}{27}$. When $N_2(X) = N_2(Y)$ with $Y$ Gaussian,~\eqref{eq:gauss-summand} implies $N_2(X+Y)/(2N_2(X)) \ge (1+\kappa_1)/2 = (27 + 8\pi)/54 > 0.965421 > 0.954175 > c_2^{(2)}(1)$. \qed
+In $d = 1$, $J_{1/2}(x) = \sqrt{2/(\pi x)}\sin x$ has $j_{1/2,1} = \pi$ and $|B_1| = 2$, so $\kappa_1 = \frac{\pi^2 \cdot 4}{4\pi \cdot (3/2)^3} = \frac{8\pi}{27}$. Combining~\eqref{eq:gauss-summand} with the elementary convolution inequality $N_2(X+Y) \ge N_2(Y)$ (from $\|f_X * f_Y\|_2 \le \|f_X\|_1 \|f_Y\|_2 = \|f_Y\|_2$) yields
+\[
+  \frac{N_2(X+Y)}{N_2(X) + N_2(Y)} \ge \max\bigl(w_Y,\; (1-w_Y) + \kappa_1 w_Y\bigr) = \max\bigl(w_Y,\; 1 - (1-\kappa_1)w_Y\bigr).
+\]
+For $w_Y \le 0.662$, $1 - (1-\kappa_1)w_Y \ge 1 - (1 - 8\pi/27)\cdot 0.662 > 0.95421 > 0.954175$; for $w_Y \ge 0.955$, $w_Y > 0.954175$. At equal scales ($w_Y = 1/2$), the bound equals $(1+\kappa_1)/2 = (27+8\pi)/54 > 0.965421$. \qed
 
 \section{Reproducibility, Formal Verification, and Open Problems}
 
-All computations, interval certificates, and algebraic identities in this paper are independently verified across five layers in the public MIT-licensed repository
+All computations, interval certificates, and algebraic identities in this paper are provided in the public MIT-licensed repository
 \begin{center}
   \url{https://github.com/lluiseriksson/renyi-epi-sharp-dimensional-gap}
 \end{center}
-with continuous integration covering:
+with continuous integration covering four software verification components alongside the LaTeX manuscript:
 \begin{enumerate}
-  \item \texttt{verify/verify\_zero\_float.py}: exact \texttt{Fraction} and 35 to 50 digit FLINT-Arb interval verification passing an automated AST gate $(0,0,0)$ (zero floating-point literals, calls, or imports), certifying Theorems~\ref{thm:sharpness}, \ref{thm:1d-gap}, \ref{thm:nongaussian}, and~\ref{thm:gaussian-summand}.
+  \item \texttt{verify/verify\_zero\_float.py}: exact \texttt{Fraction} and 35 to 50 digit FLINT-Arb interval verification passing an automated AST gate $(0,0,0)$ (zero floating-point literals, calls, or imports), certifying the Sherman and Morrison identities for representative $(r,n,w)$, the compact and tail regimes of Theorem~\ref{thm:1d-gap}(a), representative orders in Theorem~\ref{thm:1d-gap}(b), the exact rational convolutions in Theorem~\ref{thm:nongaussian}, and the numerical bounds in Theorem~\ref{thm:gaussian-summand}.
   \item \texttt{verify/hp\_check.py}: independent 50-digit \texttt{mpmath} verification (spherical-cap convolution quadrature for Table~\ref{tab:ball-conv}, direct quadrature of $\Osc_1^2$, polynomial witness quadrature, and Bessel-zero computation of $\kappa_d$ up to $d=500$).
   \item \texttt{tests/test\_all.py}: \texttt{pytest -W error} suite including adversarial negative controls confirming rejection of false targets ($c \ge 0.96$ and $\alpha \le 1.05$) and injected floats.
-  \item \texttt{lean/RenyiEPI.lean}: Lean~4.36.0 \texttt{Init}-only formalization (zero Mathlib, compiled with \texttt{-DwarningAsError=true}, axioms strictly contained in $\{\texttt{propext}, \texttt{Quot.sound}\}$, zero \texttt{Classical.choice}, zero \texttt{sorry}) mechanizing the Sherman and Morrison identities, the $p=4/3$ H\"older-deficit factorization, the level-set and $\Osc_1^2$ polynomial identities, the Ram and Sason KKT inequality $t^* > w_1$, and the integer certificates of Theorems~\ref{thm:1d-gap}(a),~\ref{thm:nongaussian}(a), and~\ref{thm:gaussian-summand}.
+  \item \texttt{lean/RenyiEPI.lean}: Lean~4.36.0 \texttt{Init}-only formalization (zero Mathlib, compiled with \texttt{-DwarningAsError=true}, axioms strictly contained in $\{\texttt{propext}, \texttt{Quot.sound}\}$, zero \texttt{Classical.choice}, zero \texttt{sorry}) mechanizing the algebraic identities and integer inequalities underlying Theorems~\ref{thm:sharpness} to~\ref{thm:gaussian-summand} (the $2\times 2$ and equicorrelated Sherman and Morrison identities, the $p=4/3$ H\"older-deficit factorization, the level-set and $\Osc_1^2$ polynomial identities, the Ram and Sason KKT inequality $t^* > w_1$, and the integer certificates of Theorems~\ref{thm:1d-gap}(a),~\ref{thm:nongaussian}, and~\ref{thm:gaussian-summand}); the analytic steps (Young, rearrangement, Poincar\'e, heat flow) are proved in the manuscript, and the interval bounds are certified in \texttt{verify/\allowbreak verify\_zero\_float.py}.
 \end{enumerate}
 
 \paragraph{Open problems.}
-Our results narrow the exact one-dimensional R\'enyi-2 constants to $c_2^{(2)}(1) \in [0.855, 0.954175)$ and $\alpha^*(2,1) \in (1.072587, 1.295]$, while excluding both Gaussians and uniforms as extremizers. Determining the exact value of $c_2^{(2)}(1)$ and characterizing the compactly supported one-dimensional extremizer (which numerically lies within $10^{-5}$ of our degree-6 polynomial witness) remain compelling open problems, as does quantifying the dimensional gap $c_r^{(2)}(d) - c_r^{(2)}$ for fixed finite dimensions $d \ge 2$.
+Our results narrow the exact one-dimensional R\'enyi-2 constants to $c_2^{(2)}(1) \in [0.855, 0.954175)$ and $\alpha^*(2,1) \in (1.072587, 1.295]$, while excluding Gaussian summands outside the asymmetric weight window $w_Y \in (0.662, 0.955)$. Determining the exact value of $c_2^{(2)}(1)$, characterizing its one-dimensional extremizer, excluding the remaining Gaussian weight window, and quantifying the dimensional gap $c_r^{(2)}(d) - c_r^{(2)}$ for fixed finite dimensions $d \ge 2$ remain open problems.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{12}
 
 \bibitem{Beckner1975}
 W.~Beckner,
@@ -700,6 +828,11 @@ Ann.\ of Math.\ (2) \textbf{102} (1975), no.~1, 159 to 182.
 S.~G.~Bobkov and G.~P.~Chistyakov,
 \emph{Entropy power inequality for the R\'enyi entropy},
 IEEE Trans.\ Inform.\ Theory \textbf{61} (2015), no.~2, 708 to 714.
+
+\bibitem{BC2015max}
+S.~G.~Bobkov and G.~P.~Chistyakov,
+\emph{On concentration functions of random variables},
+J.\ Theoret.\ Probab.\ \textbf{28} (2015), no.~3, 976 to 988.
 
 \bibitem{BM2017}
 S.~G.~Bobkov and A.~Marsiglietti,
@@ -721,10 +854,20 @@ J.~Li,
 \emph{R\'enyi entropy power inequality and a reverse},
 Studia Math.\ \textbf{242} (2018), no.~3, 303 to 319.
 
+\bibitem{LMM2019}
+J.~Li, A.~Marsiglietti, and J.~Melbourne,
+\emph{Further investigations of R\'enyi entropy power inequalities and an entropic characterization of $s$-concave densities},
+in Geometric Aspects of Functional Analysis, Lecture Notes in Math.\ \textbf{2266}, Springer, 2020, 95 to 123.
+
 \bibitem{LL2001}
 E.~H.~Lieb and M.~Loss,
 \emph{Analysis}, 2nd ed.,
 Graduate Studies in Mathematics, vol.~14, American Mathematical Society, Providence, RI, 2001.
+
+\bibitem{MMX2017}
+M.~Madiman, J.~Melbourne, and P.~Xu,
+\emph{Forward and reverse entropy power inequalities in convex geometry},
+in Convexity and Concentration, IMA Vol.\ Math.\ Appl.\ \textbf{161}, Springer, 2017, 427 to 485.
 
 \bibitem{Muirhead1982}
 R.~J.~Muirhead,
@@ -735,6 +878,11 @@ Wiley Series in Probability and Mathematical Statistics, John Wiley \& Sons, New
 E.~Ram and I.~Sason,
 \emph{On R\'enyi entropy power inequalities},
 IEEE Trans.\ Inform.\ Theory \textbf{62} (2016), no.~12, 6800 to 6815.
+
+\bibitem{Rioul2018}
+O.~Rioul,
+\emph{R\'enyi entropy power inequalities via normal transport and rotation},
+Entropy \textbf{20} (2018), no.~9, 641.
 
 \end{thebibliography}
 

@@ -381,13 +381,22 @@ theorem theorem3_epanechnikov_refutes_gaussian :
     231 * 231 = 53361 ∧ 2 * 167 * 167 = 55778 ∧ 53361 < 55778 := by
   decide
 
+/-- Theorem 3(b) (degree-6 rational polynomial witness exact integer certificate):
+    For R_6 = 570989921896927167885869 / 788782631073997529690133,
+    1 / (2 R_6^2) < 954175 / 1000000. -/
+theorem theorem3_deg6_witness_bound :
+    788782631073997529690133 * 788782631073997529690133 * 1000000 <
+    954175 * (2 * 570989921896927167885869 * 570989921896927167885869) := by
+  decide
+
 /-- Theorem 4 structural separation in d=1:
     From pi > 3141592/1000000, the Gaussian-summand lower bound
     (1 + 8*pi/27)/2 = (27 + 8*pi)/54 satisfies (27 + 8*pi)/54 > 965421/1000000 > 954175/1000000,
-    strictly ruling out any Gaussian summand in a 1D Renyi-2 EPI extremizer. -/
+    and for w_Y <= 662/1000, 1 - (1 - 8*pi/27)*(662/1000) > 954175/1000000. -/
 theorem theorem4_gaussian_summand_strict_separation :
     (27 * 1000000 + 8 * 3141592) > 965421 * 54 ∧
-    965421 > 954175 := by
+    965421 > 954175 ∧
+    (27 * 1000000 * 1000 - (27 * 1000000 - 8 * 3141592) * 662) > 954175 * 27 * 1000 := by
   decide
 
 end RenyiEPI

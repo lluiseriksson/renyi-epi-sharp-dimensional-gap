@@ -14,4 +14,5 @@ import RenyiEPI
 #print axioms RenyiEPI.ram_sason_kkt_t_gt_w1
 #print axioms RenyiEPI.theorem2a_strict_breakthrough_over_young_holder
 #print axioms RenyiEPI.theorem3_epanechnikov_refutes_gaussian
+#print axioms RenyiEPI.theorem3_deg6_witness_bound
 #print axioms RenyiEPI.theorem4_gaussian_summand_strict_separation
