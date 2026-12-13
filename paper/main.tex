@@ -45,7 +45,7 @@ Second (Theorem~\ref{thm:1d-gap}), we prove a quantitative strict improvement ov
   N_2(X+Y) \ge \frac{171}{200}\bigl(N_2(X)+N_2(Y)\bigr), \\
   N_2(X+Y)^{259/200} \ge N_2(X)^{259/200} + N_2(Y)^{259/200},
 \end{gather*}
-strictly improving $27/32 = 0.84375$ to $0.855$ and $\log 2 / \log(27/16) \approx 1.32470$ to $1.295$. The proof combines Riesz symmetric decreasing rearrangement, a quantitative H\"older-deficit stability lemma, an antiderivative Dirichlet and Poincar\'e spectral inequality on level sets, a Plancherel cross-term identity, an explicitly stated upper-bound functional, and zero-float FLINT-Arb interval certification. We further prove analytically that $c_r^{(2)}(1) > c_r^{(2)}$ and $\alpha^*(r,1) < \alpha_{\mathrm{Li}}(r)$ hold strictly for every real $r \in (1,\infty)$.
+strictly improving $27/32 = 0.84375$ to $0.855$ and $\log 2 / \log(27/16) \approx 1.32470$ to $1.295$. The proof combines Riesz symmetric decreasing rearrangement, a quantitative H\"older-deficit stability lemma, an antiderivative Dirichlet and Poincar\'e spectral inequality on level sets, a Plancherel cross-term identity, an explicitly stated upper-bound functional, and zero-float FLINT-Arb interval certification (accompanied by standalone \texttt{Init}-only Lean~4.36.0 proofs of the underlying integer and algebraic identities). We further prove analytically that $c_r^{(2)}(1) > c_r^{(2)}$ and $\alpha^*(r,1) < \alpha_{\mathrm{Li}}(r)$ hold strictly for every real $r \in (1,\infty)$.
 
 Third (Theorems~\ref{thm:nongaussian} and~\ref{thm:gaussian-summand}), evaluating the one-dimensional Epanechnikov counterexample noted in Bobkov and Marsiglietti (2017), we compute its exact rational value $N_2(X+X')/(2N_2(X)) = 53361/55778 \approx 0.956668$ and construct a degree-6 rational polynomial certifying $c_2^{(2)}(1) < 0.954175$ and $\alpha^*(2,1) > 1.072587$. Finally, integrating the sharp Carlen and Loss Nash inequality along the heat flow yields the explicit sharp constant $\kappa_d = j_{d/2,1}^2 |B_d|^{2/d} / (4\pi (1+d/2)^{1+2/d}) \to e/4$ in the Gaussian-summand R\'enyi-2 EPI $N_2(X+Y) \ge N_2(X) + \kappa_d N_2(Y)$ for every $d \ge 1$. In $d=1$, $\kappa_1 = 8\pi/27$ yields $(1+\kappa_1)/2 > 0.965421 > 0.954175$, excluding any Gaussian summand of weight $w_Y \in (0, 0.662] \cup [0.955, 1)$ (in particular, any equal-scale pair) from attaining $c_2^{(2)}(1)$.
 \end{abstract}
@@ -106,7 +106,7 @@ where the infima range over all independent random vectors with finite R\'enyi e
   \qquad
   \alpha^*(r, \infty) := \sup_{d \ge 1} \alpha^*(r, d).
 \]
-For every $d \ge 1$ and $\alpha \ge 1$, concavity of $u \mapsto u^{1/\alpha}$ gives $\min_{w \in (0,1)} (w^\alpha + (1-w)^\alpha)^{1/\alpha} = 2^{1/\alpha - 1}$; since $\alpha^*(r,d) > 1$ (Bobkov and Marsiglietti~\cite[Section~V]{BM2017}), this yields $c_r^{(2)}(d) \ge 2^{1/\alpha^*(r,d) - 1}$, or equivalently $\alpha^*(r, d) \ge \log 2 / \log(2 c_r^{(2)}(d))$. (We do not assume monotonicity of $d \mapsto c_r^{(n)}(d)$; rather, the existence of the limits $\lim_{d \to \infty} c_r^{(n)}(d) = c_r^{(n)}(\infty)$ and $\lim_{d \to \infty} \alpha^*(r, d) = \alpha^*(r, \infty)$ follows directly from the sandwich in Theorem~\ref{thm:sharpness} and Corollary~\ref{cor:sharpness}.)
+For every $d \ge 1$ and $\alpha \ge 1$, convexity of $u \mapsto u^{\alpha}$ gives $\min_{w \in (0,1)} (w^\alpha + (1-w)^\alpha)^{1/\alpha} = 2^{1/\alpha - 1}$; since $\alpha^*(r,d) > 1$ (Bobkov and Marsiglietti~\cite[Section~V]{BM2017}; also directly for $r=2$ and every $d \ge 1$ by tensorizing $d$ independent copies of Theorem~\ref{thm:nongaussian}(a), which gives $c_r^{(n)}(kd) \le c_r^{(n)}(d)$), this yields $c_r^{(2)}(d) \ge 2^{1/\alpha^*(r,d) - 1}$, or equivalently $\alpha^*(r, d) \ge \log 2 / \log(2 c_r^{(2)}(d))$. (We do not assume monotonicity of $d \mapsto c_r^{(n)}(d)$; rather, the existence of the limits $\lim_{d \to \infty} c_r^{(n)}(d) = c_r^{(n)}(\infty)$ and $\lim_{d \to \infty} \alpha^*(r, d) = \alpha^*(r, \infty)$ follows directly from the sandwich in Theorem~\ref{thm:sharpness} and Corollary~\ref{cor:sharpness}.)
 
 \subsection*{Main Theorems}
 
@@ -187,7 +187,7 @@ For every dimension $d \ge 1$, every random vector $X$ in $\R^d$ with $f_X \in L
   \qquad
   \kappa_d := \frac{j_{d/2, 1}^2 \, |B_d|^{2/d}}{4\pi \, (1 + d/2)^{1 + 2/d}},
 \end{equation}
-where $j_{\nu,1}$ denotes the first positive zero of the Bessel function $J_\nu$ and $|B_d| = \pi^{d/2}/\Gamma(d/2+1)$ is the volume of the Euclidean unit ball in $\R^d$. The constant $\kappa_d$ is exact: equality is achieved asymptotically as $\Sigma \to 0$ when $X$ has the compactly supported Carlen and Loss radial Bessel density. Moreover:
+where $j_{\nu,1}$ denotes the first positive zero of the Bessel function $J_\nu$ and $|B_d| = \pi^{d/2}/\Gamma(d/2+1)$ is the volume of the Euclidean unit ball in $\R^d$. The constant $\kappa_d$ is optimal: it is attained in the limit of the increment ratio $(N_2(X+Y) - N_2(X))/N_2(Y)$ as $\Sigma \to 0$ when $X$ has the compactly supported Carlen and Loss radial Bessel density. Moreover:
 \begin{enumerate}
   \item $\lim_{d \to \infty} \kappa_d = \frac{e}{4} \approx 0.679570$.
   \item In $d=1$, $\kappa_1 = \frac{8\pi}{27} \approx 0.930842$. For any independent real $X, Y$ with $Y$ Gaussian and relative Gaussian weight $w_Y := N_2(Y)/(N_2(X)+N_2(Y))$,
@@ -242,7 +242,7 @@ Taking logarithms and substituting
   \qquad
   -2r'\log C_{p_k} = r'\left(1 - \frac{t_k}{r'}\right)\log\left(1 - \frac{t_k}{r'}\right) + t_k \log\frac{r'}{t_k},
 \]
-and using $\sum_{k=1}^n t_k \log r' = \log r'$, we obtain $\log\bigl(N_r(\sum X_k)/\sum N_r(X_k)\bigr) \ge f_0(t; w)$. Maximizing over $t \in \Delta_{n-1}^\circ$ gives $\liminf_{d\to\infty} \ge c_r^{(n)}(w)$. It therefore suffices to prove the matching upper bound $\limsup_{d \to \infty} \le c_r^{(n)}(w)$ for $X_k^{(d)} \sim \mathrm{Unif}\bigl(B_d(0, \sqrt{w_k})\bigr)$.
+and using $\sum_{k=1}^n t_k \log r' = \log r'$, we obtain $\log\bigl(N_r(\sum X_k)/\sum N_r(X_k)\bigr) \ge f_0(t; w)$ for every $d \ge 1$. Maximizing over $t \in \Delta_{n-1}^\circ$ gives the Ram and Sason lower bound $N_r(\sum X_k)/\sum N_r(X_k) \ge c_r^{(n)}(w)$ in every dimension $d \ge 1$. It therefore suffices to prove the matching upper bound $\limsup_{d \to \infty} \le c_r^{(n)}(w)$ for $X_k^{(d)} \sim \mathrm{Unif}\bigl(B_d(0, \sqrt{w_k})\bigr)$. (We note that Ram and Sason~\cite{RS2016} used rank-one perturbations of diagonal matrices solely to analyze the Hessian eigenproblem of their lower-bound optimization, whereas Section~\ref{sec:sm-dual} constructs an explicit positive-definite inverse Gram matrix $G_*^{-1}$ directly from the KKT system to establish the matching high-dimensional upper bound.)
 
 \subsection{H\"older Small-Ball Bound and Wishart and Gram Density}
 
@@ -305,7 +305,7 @@ Substituting into~\eqref{eq:small-ball} with $R = R_*$ and letting $d \to \infty
 Letting $\varepsilon \to 0^+$ establishes~\eqref{eq:gram-limsup}.
 \end{proof}
 
-\subsection{Explicit Sherman and Morrison Construction from Ram and Sason KKT}
+\subsection{Explicit Sherman and Morrison Construction from Ram and Sason KKT}\label{sec:sm-dual}
 
 Consider the continuous function $f_0(t; w)$ of~\eqref{eq:f0} on the compact simplex $\Delta_{n-1}$. Because $t_k \in [0,1]$ and $r' > 1$, every term $1 - t_k/r'$ is bounded away from zero on $\Delta_{n-1}$, and as $t_k \to 0^+$ we have $\partial f_0 / \partial t_k = -\log(t_k/w_k) - 2 - \log(1 - t_k/r') \to +\infty$. Consequently, $f_0(\cdot; w)$ attains its global maximum at some interior point $t^* = (t_1^*,\dots,t_n^*) \in \Delta_{n-1}^\circ$ satisfying the first-order KKT condition: there exists a multiplier $\mu > 0$ such that
 \begin{equation}\label{eq:kkt}
@@ -380,7 +380,7 @@ For part~3, let $\rho_d := N_r(X_1^{(d)} + X_2^{(d)}) / (2 N_r(X_1^{(d)}))$ for 
 
 \begin{table}[ht]
 \centering
-\caption{Exact 50-digit finite-dimension convergence of $N_2(X_1^{(d)} + X_2^{(d)}) / (2 N_2(X_1^{(d)}))$ for $X_1^{(d)}, X_2^{(d)} \sim \mathrm{Unif}(B_d(0,1))$ via the exact spherical-cap convolution integral, approaching $c_2^{(2)} = 27/32 = 0.84375$.}
+\caption{50-digit quadrature convergence of $N_2(X_1^{(d)} + X_2^{(d)}) / (2 N_2(X_1^{(d)}))$ for $X_1^{(d)}, X_2^{(d)} \sim \mathrm{Unif}(B_d(0,1))$ via the exact spherical-cap convolution integral, approaching $c_2^{(2)} = 27/32 = 0.84375$.}
 \label{tab:ball-conv}
 \vspace{4pt}
 \begin{tabular}{@{}cccccccc@{}}
@@ -619,9 +619,9 @@ Suppose toward a contradiction that $\|f*g\|_2^2 \ge R_{\mathrm{tgt}}(s)$ for so
   \qquad
   \delta_{i,\mathrm{in}}^2 \le \min\bigl(\delta_i^2,\; C_i \bar{\varepsilon}_i(1-\sigma_i)\bigr).
 \]
-On each five-dimensional sub-box of $[0,1]^5$, all quantities in~\eqref{eq:level-ident} and~\eqref{eq:orth-norms} are enclosed in 35-digit FLINT-Arb arithmetic, with $v_2 = \tilde{v}_2/s \in [\underline{\tilde{v}_2}/s_R, \overline{\tilde{v}_2}/s_L]$, $\|h_{2,0}\|_2 \le \sqrt{s_R}\,\overline{\|\tilde{h}_{2,0}\|_2}$, $\|\xi_2\|_2 \le \sqrt{s_R}\,\overline{\|\tilde{\xi}_2\|_2}$, every positive factor of $s$ in $\overline{T}_1, \overline{B}, \overline{T}_2$ bounded by $s_R$, and the subtracted $-s^2 v_1$ in $T_0$ (when $v_2 \ge v_1$) bounded via $s_L^2 \underline{v_1}$. Boxes violating $\underline{v_1} > 1/4$, $\underline{\tilde{v}_2} > 1/4$, $\overline{\eta_1} < 1/2$, or $\overline{\eta_2} < 1/2$ are never pruned and are forced to subdivide; boxes with $\overline{\|h_{i,0}\|_2^2} < 0$ or $\overline{\|\xi_i\|_2^2} < 0$ are infeasible and pruned; otherwise both order branches $v_1 \ge v_2$ and $v_2 \ge v_1$ (whenever their interval intersections are nonempty) are evaluated via Proposition~\ref{prop:upper-functional}, taking the maximum $\overline{\mathcal{B}}$, and a box is certified if $\overline{\mathcal{B}} < \underline{R_{\mathrm{tgt}}(s_L)}$. Because forced-subdivide boxes are never discarded, termination of the branch-and-bound tree with every leaf either certified or proved infeasible guarantees exhaustive coverage of $[0,1]^5$.
+On each five-dimensional sub-box of $[0,1]^5$, using the exact lower and upper bounds $\underline{\bar{\varepsilon}_i} \le \bar{\varepsilon}_i(\theta) \le \overline{\bar{\varepsilon}_i}$ across $[\theta_L, \theta_R]$ so that $\eta_i \in [\sigma_{i,L}\underline{\bar{\varepsilon}_i}/m_i,\; \sigma_{i,R}\overline{\bar{\varepsilon}_i}/m_i]$ and $\delta_i^2 \in [\rho_{i,L}^2\underline{\bar{\varepsilon}_i} B_{i,\mathrm{lo}},\; \rho_{i,R}^2\overline{\bar{\varepsilon}_i} B_{i,\mathrm{hi}}]$, all quantities in~\eqref{eq:level-ident} and~\eqref{eq:orth-norms} are enclosed in 35-digit FLINT-Arb arithmetic, with $v_2 = \tilde{v}_2/s \in [\underline{\tilde{v}_2}/s_R, \overline{\tilde{v}_2}/s_L]$, $\|h_{2,0}\|_2 \le \sqrt{s_R}\,\overline{\|\tilde{h}_{2,0}\|_2}$, $\|\xi_2\|_2 \le \sqrt{s_R}\,\overline{\|\tilde{\xi}_2\|_2}$, every positive factor of $s$ in $T_0$ (specifically $s \mathcal{Q}(\eta_2, \delta_2^2)$), $\overline{T}_1$, $\overline{B}$, and $\overline{T}_2$ bounded by $s_R$, and the subtracted $-s^2 v_1$ in $T_0$ (when $v_2 \ge v_1$) bounded via $s_L^2 \underline{v_1}$. On boxes straddling the breakpoint $v/V = 1/2$, $\Osc_1^2$ takes the maximum over both branches and $\Lambda$ uses the globally valid bound $\min(V/\pi, v)$ whenever $\underline{v} < \overline{V}/2$. Boxes violating $\underline{v_1} > 1/4$, $\underline{\tilde{v}_2} > 1/4$, $\overline{\eta_1} < 1/2$, or $\overline{\eta_2} < 1/2$ are never pruned and are forced to subdivide; boxes with $\overline{\|h_{i,0}\|_2^2} < 0$ or $\overline{\|\xi_i\|_2^2} < 0$ are infeasible and pruned; otherwise both order branches $v_1 \ge v_2$ and $v_2 \ge v_1$ (whenever their interval intersections are nonempty) are evaluated via Proposition~\ref{prop:upper-functional}, taking the maximum $\overline{\mathcal{B}}$, and a box is certified if $\overline{\mathcal{B}} < \underline{R_{\mathrm{tgt}}(s_L)}$. Because forced-subdivide boxes are never discarded, termination of the branch-and-bound tree with every leaf either certified or proved infeasible guarantees exhaustive coverage of $[0,1]^5$.
 
-Our zero-float FLINT-Arb certifier (\texttt{verify/\allowbreak verify\_zero\_float.py}, AST gate $(0,0,0)$) certifies~\eqref{eq:thm2a-mult} on $s \in [1, 3/2]$ at $c = 171/200$ in $39$ strips and $42{,}311$ leaves, and~\eqref{eq:thm2a-pow} on $s \in [1, 2]$ at $\alpha = 259/200$ in $58$ strips and $50{,}981$ leaves. This contradiction proves Theorem~\ref{thm:1d-gap}(a). \qed
+Our zero-float FLINT-Arb certifier (\texttt{verify/\allowbreak verify\_zero\_float.py}, AST gate $(0,0,0)$) certifies~\eqref{eq:thm2a-mult} on $s \in [1, 3/2]$ at $c = 171/200$ in $56$ strips and $78{,}461$ leaves, and~\eqref{eq:thm2a-pow} on $s \in [1, 2]$ at $\alpha = 259/200$ in $71$ strips and $76{,}251$ leaves. This contradiction proves Theorem~\ref{thm:1d-gap}(a). \qed
 
 \subsection{Proof of Theorem~\ref{thm:1d-gap}(b): Universal Strict Gap for Every \texorpdfstring{$r \in (1,\infty)$}{r in (1, infinity)}}
 

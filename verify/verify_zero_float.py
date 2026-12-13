@@ -323,21 +323,21 @@ def certify_strip(sL_f: Fraction, sR_f: Fraction, tau_a: arb, tgt_a: arb, mode: 
         e2_lo = (1 - (rho_min ** ((1 - thR) * q_a / 2))).lower()
         e2_bar = (1 - (rho_min ** ((1 - thL) * q_a / 2))).upper()
 
-        eta1_lo = (u1L * e1_bar / m1).lower()
+        eta1_lo = (u1L * e1_lo / m1).lower()
         eta1_hi = (u1R * e1_bar / m1).upper()
         B1_lo = (C1 * (1 - u1R) + (tau_a / m1) * u1R).lower()
         B1_hi = (C1 * (1 - u1L) + (tau_a / m1) * u1L).upper()
-        d1_2_lo = ((r1L ** 2) * e1_bar * B1_lo).lower()
+        d1_2_lo = ((r1L ** 2) * e1_lo * B1_lo).lower()
         d1_2_hi = ((r1R ** 2) * e1_bar * B1_hi).upper()
         d1_in2_hi = arb_min_u(d1_2_hi, C1 * e1_bar * (1 - u1L))
         v1_lo = (1 + d1_2_lo - 2 * eta1_hi).lower()
         v1_hi = (1 + d1_2_hi - 2 * eta1_lo).upper()
 
-        eta2_lo = (u2L * e2_bar / m2).lower()
+        eta2_lo = (u2L * e2_lo / m2).lower()
         eta2_hi = (u2R * e2_bar / m2).upper()
         B2_lo = (C2 * (1 - u2R) + (tau_a / m2) * u2R).lower()
         B2_hi = (C2 * (1 - u2L) + (tau_a / m2) * u2L).upper()
-        d2_2_lo = ((r2L ** 2) * e2_bar * B2_lo).lower()
+        d2_2_lo = ((r2L ** 2) * e2_lo * B2_lo).lower()
         d2_2_hi = ((r2R ** 2) * e2_bar * B2_hi).upper()
         d2_in2_hi = arb_min_u(d2_2_hi, C2 * e2_bar * (1 - u2L))
         v2t_lo = (1 + d2_2_lo - 2 * eta2_hi).lower()
@@ -457,14 +457,14 @@ def certify_strip(sL_f: Fraction, sR_f: Fraction, tau_a: arb, tgt_a: arb, mode: 
         se2_lo = (C2 * e2_lo).sqrt().lower() if bool(e2_lo > 0) else arb(0)
         su1_w = ((1 - u1L).sqrt() - (1 - u1R).sqrt())
         su2_w = ((1 - u2L).sqrt() - (1 - u2R).sqrt())
-        sd1_w = (d1_2_hi.sqrt() - (d1_2_lo.sqrt() if bool(d1_2_lo > 0) else arb(0)))
-        sd2_w = (d2_2_hi.sqrt() - (d2_2_lo.sqrt() if bool(d2_2_lo > 0) else arb(0)))
+        sr1_w = (r1R - r1L) * ((e1_bar * B1_hi).sqrt() if bool(e1_bar > 0) else arb(0))
+        sr2_w = (r2R - r2L) * ((e2_bar * B2_hi).sqrt() if bool(e2_bar > 0) else arb(0))
         scores = [
-            (se1_hi - se1_lo) + (se2_hi - se2_lo),
-            se1_hi * su1_w + 3 * (eta1_hi - eta1_lo),
-            se2_hi * su2_w + 3 * (eta2_hi - eta2_lo),
-            sd1_w,
-            sd2_w,
+            2 * ((se1_hi - se1_lo) + (se2_hi - se2_lo)) + 4 * ((e1_bar - e1_lo) / m1 + (e2_bar - e2_lo) / m2),
+            se1_hi * su1_w + 3 * ((u1R - u1L) * e1_bar / m1),
+            se2_hi * su2_w + 3 * ((u2R - u2L) * e2_bar / m2),
+            sr1_w,
+            sr2_w,
         ]
         axis = 0
         best_sc = scores[0].upper()
@@ -749,6 +749,11 @@ def verify_theorem3():
     # 2) Degree-6 witness: p(x) = (1 - x^2) + (27/73)*(1 - x^2)^2 + (9/74)*(1 - x^2)^3 on [-1, 1]
     _, _, _, R_6, ratio_6 = exact_even_poly_self_conv_ratio(
         [Fraction(1, 1), Fraction(27, 73), Fraction(9, 74)]
+    )
+    assert R_6 == Fraction(570989921896927167885869, 788782631073997529690133)
+    assert ratio_6 == Fraction(
+        622178039084018093318443079360088114838997557689,
+        652058981815717974544580998288927669582019770322,
     )
     assert ratio_6 < Fraction(954175, 1000000)
     assert ratio_6 > Fraction(954174, 1000000)
