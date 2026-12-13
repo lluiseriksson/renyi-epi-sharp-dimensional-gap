@@ -1,0 +1,17 @@
+import RenyiEPI
+
+#print axioms RenyiEPI.sherman_morrison_2x2_diag1
+#print axioms RenyiEPI.sherman_morrison_2x2_offdiag
+#print axioms RenyiEPI.sherman_morrison_2x2_quadform
+#print axioms RenyiEPI.equicorrelated_gram_diag
+#print axioms RenyiEPI.equicorrelated_gram_offdiag
+#print axioms RenyiEPI.equicorrelated_gram_quadform
+#print axioms RenyiEPI.holder_deficit_p43_factorization
+#print axioms RenyiEPI.holder_deficit_p43_nonneg
+#print axioms RenyiEPI.level_set_shift_identity
+#print axioms RenyiEPI.osc1_poly_identity
+#print axioms RenyiEPI.osc1_factor_positive_on_half
+#print axioms RenyiEPI.ram_sason_kkt_t_gt_w1
+#print axioms RenyiEPI.theorem2a_strict_breakthrough_over_young_holder
+#print axioms RenyiEPI.theorem3_epanechnikov_refutes_gaussian
+#print axioms RenyiEPI.theorem4_gaussian_summand_strict_separation

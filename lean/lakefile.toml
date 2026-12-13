@@ -1,0 +1,11 @@
+name = "RenyiEPI"
+version = "0.1.0"
+defaultTargets = ["RenyiEPI", "AuditAxioms"]
+
+[[lean_lib]]
+name = "RenyiEPI"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+moreLeanArgs = ["-DwarningAsError=true"]
